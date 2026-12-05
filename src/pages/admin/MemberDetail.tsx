@@ -8,7 +8,7 @@ import {
 import { useI18n } from '@/i18n';
 import { positions } from '@/config/club';
 import { useAuth } from '@/hooks/useAuth';
-import { supabase, signedUrl, invokeQuietly, BUCKETS } from '@/lib/supabase';
+import { supabase, signedUrl, BUCKETS } from '@/lib/supabase';
 import { fetchActiveDocuments } from '@/lib/documents';
 import { memberZip, memberFolder } from '@/lib/adminData';
 import { ageAt, categoryLabel, isMinor } from '@/lib/age';
@@ -365,7 +365,6 @@ function DecisionDialog({ member, decision, onClose, onDone }: { member: Member;
     const { error } = await supabase.from('members').update({ status: decision, status_reason: needsReason ? reason.trim() : null }).eq('id', member.id);
     setBusy(false);
     if (error) return void toast.error(t(errorKey(error)));
-    invokeQuietly('notify', { type: 'status_changed', member_id: member.id });
     toast.success(t('admin.detail.statusUpdated'));
     onDone();
     onClose();

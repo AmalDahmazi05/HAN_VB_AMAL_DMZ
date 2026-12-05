@@ -5,7 +5,7 @@ import { ImagePlus, X } from 'lucide-react';
 import { useI18n } from '@/i18n';
 import { categories } from '@/config/club';
 import { useAuth } from '@/hooks/useAuth';
-import { supabase, invokeQuietly, publicUrl, BUCKETS } from '@/lib/supabase';
+import { supabase, publicUrl, BUCKETS } from '@/lib/supabase';
 import { errorKey } from '@/lib/errors';
 import { prepareFile } from '@/lib/documents';
 import { categoryLabel } from '@/lib/age';
@@ -57,14 +57,13 @@ export function AnnouncementEditor({ item, onClose }: { item: Announcement | nul
       // Une annonce publique concerne tout le club ; une annonce ciblée reste réservée aux membres
       category: f.visibility === 'public' ? null : f.category || null,
       visibility: f.category ? 'members' : f.visibility,
-      important: f.important, pinned: f.pinned, image_path: f.image_path, notify_email: f.notify_email,
+      important: f.important, pinned: f.pinned, image_path: f.image_path, notify_email: false,
     };
     const res = item
       ? await supabase.from('announcements').update(row).eq('id', item.id).select('id').single()
       : await supabase.from('announcements').insert({ ...row, author_id: user!.id }).select('id').single();
     setBusy(false);
     if (res.error) return toast.error(t(errorKey(res.error)));
-    if (f.notify_email) invokeQuietly('notify', { type: 'announcement', announcement_id: (res.data as { id: string }).id });
     toast.success(t('news.published'));
     qc.invalidateQueries({ queryKey: ['announcements'] });
     onClose();
@@ -105,8 +104,8 @@ export function AnnouncementEditor({ item, onClose }: { item: Announcement | nul
               </label>
             )}
           </div>
-          <div className="grid gap-3 rounded-3xl bg-secondary/60 p-4 md:col-span-2 md:grid-cols-3">
-            {([['important', t('news.important')], ['pinned', t('news.pinned')], ['notify_email', t('news.notifyEmail')]] as const).map(([k, label]) => (
+          <div className="grid gap-3 rounded-3xl bg-secondary/60 p-4 md:col-span-2 md:grid-cols-2">
+            {([['important', t('news.important')], ['pinned', t('news.pinned')]] as const).map(([k, label]) => (
               <div key={k} className="flex items-center gap-3">
                 <Switch id={`a-${k}`} checked={f[k]} onCheckedChange={(c) => set(k, c)} />
                 <Label htmlFor={`a-${k}`} className="font-medium">{label}</Label>

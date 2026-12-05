@@ -151,7 +151,7 @@ npx supabase functions deploy weekly-export --no-verify-jwt
 npx supabase secrets set RESEND_API_KEY=… MAIL_FROM="HANVB <contact@votre-domaine.ma>" ADMIN_NOTIFY_EMAIL=… SITE_URL=https://www.votre-domaine.ma CRON_SECRET=…
 ```
 
-- `notify` : confirmation d'inscription au titulaire, alerte à l'administrateur, décision (validé / complément / refus avec motif), annonces envoyées par e-mail.
+- `notify` : alerte « nouvelle inscription à valider » envoyée à `ADMIN_NOTIFY_EMAIL`. **Aucun e-mail n'est envoyé aux membres** (choix du club) : ils suivent leur dossier, les décisions et les annonces dans leur espace.
 - `weekly-export` : export complet (Excel + ZIP des pièces) chaque lundi, lien envoyé à `ADMIN_NOTIFY_EMAIL`.
 - Sans `RESEND_API_KEY`, le site fonctionne normalement : seules les notifications ne partent pas.
 - `CRON_SECRET` : une longue chaîne aléatoire (par exemple `openssl rand -hex 32`).
