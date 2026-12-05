@@ -10,6 +10,7 @@ import { Magnetic } from '@/components/brand/Magnetic';
 import { Counter } from '@/components/brand/Counter';
 import { VolleyParticles } from '@/components/brand/VolleyParticles';
 import { CourtLines } from '@/components/brand/CourtLines';
+import { VolleyNet } from '@/components/brand/VolleyNet';
 import { LogoImage } from '@/components/brand/ResponsiveImage';
 import { useFinePointer, useReducedMotion } from '@/hooks/useReducedMotion';
 import { scrollToId } from '@/hooks/useSmoothScroll';
@@ -169,7 +170,9 @@ export function Hero() {
 
         <FloatingLogo />
 
-        <h1 id="hero-title" className="mt-6 max-w-5xl font-display text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.92]" aria-label={title}>
+        <div className="relative mt-6 isolate">
+        <VolleyNet className="absolute left-1/2 top-[8%] -z-10 h-[84%] w-[100vw] -translate-x-1/2" />
+        <h1 id="hero-title" className="max-w-5xl drop-shadow-[0_4px_18px_rgba(0,0,0,.65)] font-display text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.92]" aria-label={title}>
           {words.map((w, i) => (
             <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-bottom" aria-hidden>
               <motion.span
@@ -184,6 +187,7 @@ export function Hero() {
             </span>
           ))}
         </h1>
+        </div>
         <motion.p initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }} className="mt-5 max-w-2xl text-base text-white/80 md:text-lg">
           {t('home.hero.subtitle')}
         </motion.p>
