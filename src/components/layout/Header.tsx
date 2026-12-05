@@ -102,7 +102,7 @@ export function Header() {
                 <DropdownMenuItem onSelect={() => navigate('/planning')}>
                   <CalendarDays /> {t('nav.planning')}
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => navigate('/espace/tenues')}>
+                <DropdownMenuItem onSelect={() => navigate('/commander-une-tenue')}>
                   <Shirt /> {t('kitOrders.nav')}
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate('/annonces')}>
@@ -183,7 +183,7 @@ export function Header() {
                         <Link to="/planning">{t('nav.planning')}</Link>
                       </Button>
                       <Button asChild variant="outline-white">
-                        <Link to="/espace/tenues">{t('kitOrders.nav')}</Link>
+                        <Link to="/commander-une-tenue">{t('kitOrders.nav')}</Link>
                       </Button>
                       <Button asChild variant="outline-white">
                         <Link to="/annonces">

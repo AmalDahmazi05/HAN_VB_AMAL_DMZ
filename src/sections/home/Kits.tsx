@@ -44,21 +44,21 @@ export function Kits() {
                   <figcaption className="mt-4 text-center">
                     <p className="font-display text-2xl sm:text-4xl">{pick(k.label)}</p>
                     <p className="text-sm text-muted-foreground">{pick(k.desc)}</p>
+                    {kitOrdering.enabled && (
+                      <Magnetic className="mt-4 inline-block">
+                        <Button asChild variant={k.tone === 'white' ? 'default' : 'vivid'}>
+                          <Link to={`/commander-une-tenue?modele=${k.key}`} aria-label={`${t('kitOrders.orderShort')} – ${pick(k.label)}`}>
+                            <Shirt /> {t('kitOrders.orderShort')}
+                          </Link>
+                        </Button>
+                      </Magnetic>
+                    )}
                   </figcaption>
                 </figure>
               </TiltCard>
             </Reveal>
           ))}
         </div>
-        {kitOrdering.enabled && (
-          <div className="mt-12 flex justify-center">
-            <Magnetic>
-              <Button asChild size="xl" variant="vivid">
-                <Link to="/espace/tenues"><Shirt /> {t('kitOrders.cta')}</Link>
-              </Button>
-            </Magnetic>
-          </div>
-        )}
       </div>
     </section>
   );

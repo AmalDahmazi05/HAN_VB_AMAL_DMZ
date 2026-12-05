@@ -189,8 +189,8 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b
 set role authenticated;
 insert into public.kit_orders (member_id, kit, size, status) select id, 'men', 'M', 'delivered' from public.members where first_name = 'Kit';
 select pg_temp.ok((select status from public.kit_orders) = 'pending', 'tenue : un membre inscrit peut commander (statut forcé « en attente »)');
-select pg_temp.fails($$insert into public.kit_orders (member_id, kit, size) select id, 'men', 'M' from public.members where first_name = 'Nouveau'$$,
-  'tenue : un brouillon (dossier non envoyé) ne peut pas commander');
+insert into public.kit_orders (kit, size, buyer_name, buyer_phone) values ('women', 'S', 'Sans dossier', '0612345678');
+select pg_temp.ok((select count(*) from public.kit_orders) = 2, 'tenue : un compte sans dossier peut commander avec nom + téléphone');
 select pg_temp.fails($$update public.kit_orders set status = 'confirmed'$$, 'tenue : le membre ne peut pas confirmer lui-même');
 select pg_temp.fails($$update public.kit_orders set size = 'XL'$$, 'tenue : le membre ne peut pas modifier la commande');
 reset role;
@@ -203,13 +203,26 @@ select pg_temp.fails(format('insert into public.kit_orders (member_id, kit, size
   'tenue : impossible de commander pour le dossier d''un autre');
 reset role;
 
+-- Visiteur sans compte
+select set_config('request.jwt.claim.sub', '', false);
+set role anon;
+insert into public.kit_orders (kit, size, buyer_name, buyer_phone, status) values ('men', 'L', 'Visiteur', '0661000000', 'delivered');
+select pg_temp.fails($$select 1/(count(*))::int from public.kit_orders$$, 'tenue : un visiteur ne peut relire aucune commande');
+select pg_temp.fails($$insert into public.kit_orders (kit, size) values ('men', 'L')$$, 'tenue : nom et téléphone obligatoires sans dossier');
+select pg_temp.fails(format('insert into public.kit_orders (member_id, kit, size) values (%L, %L, %L)', current_setting('test.kit_member'), 'men', 'M'),
+  'tenue : un visiteur ne peut pas commander au nom d''un dossier');
+reset role;
+select pg_temp.ok((select status from public.kit_orders where buyer_name = 'Visiteur') = 'pending', 'tenue : visiteur — statut forcé « en attente »');
+
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
 set role authenticated;
-update public.kit_orders set status = 'confirmed';
+update public.kit_orders set status = 'confirmed' where member_id is not null;
 select pg_temp.ok((select status_changed_at is not null from public.kit_orders where status = 'confirmed'), 'tenue : l''administrateur fait évoluer le statut');
 reset role;
 
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
 set role authenticated;
-select pg_temp.fails($$update public.kit_orders set status = 'cancelled'$$, 'tenue : une commande confirmée ne peut plus être annulée par le membre');
+select pg_temp.fails($$update public.kit_orders set status = 'cancelled' where member_id is not null$$, 'tenue : une commande confirmée ne peut plus être annulée par le membre');
+update public.kit_orders set status = 'cancelled' where buyer_name = 'Sans dossier';
+select pg_temp.ok((select status from public.kit_orders where buyer_name = 'Sans dossier') = 'cancelled', 'tenue : le titulaire annule sa commande en attente');
 reset role;

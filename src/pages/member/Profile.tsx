@@ -29,7 +29,7 @@ export default function Profile() {
             <Link to="/inscription"><UserPlus /> {t('profile.addMember')}</Link>
           </Button>
           <Button asChild variant="outline-white">
-            <Link to="/espace/tenues"><Shirt /> {t('kitOrders.title')}</Link>
+            <Link to="/commander-une-tenue"><Shirt /> {t('kitOrders.title')}</Link>
           </Button>
         </div>
       }

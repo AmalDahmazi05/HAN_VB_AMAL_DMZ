@@ -253,5 +253,5 @@ public/documents/       ← PDF de la saison
 - **Tableau de bord** : nombre de membres, dossiers en attente (mis en avant), répartition par catégorie et par sexe.
 - **Membres** : recherche, filtres (catégorie, sexe, statut, âge), tri, vue tableau ou cartes, exports Excel / CSV (filtres appliqués) et ZIP de saison.
 - **Fiche membre** : visionneuse de toutes les pièces (zoom, téléchargement, ZIP), boutons **Valider**, **Demander un complément**, **Refuser** (motif envoyé par e-mail et visible dans l'espace du membre).
-- **Tenues** : commandes passées par les membres (espace membre → « Mes tenues »), changement de statut, récapitulatif par taille pour le fournisseur, export Excel / CSV.
+- **Tenues** : commandes ouvertes à tous, même sans compte (page « Commander une tenue », boutons sous chaque tenue de l'accueil), changement de statut, récapitulatif par taille pour le fournisseur, export Excel / CSV.
 - **Annonces**, **Séances** (planning), **Galerie**, **Messages** du formulaire de contact, **Rôles**, **Journal**, **Exports**.

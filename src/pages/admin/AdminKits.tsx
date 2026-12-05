@@ -68,11 +68,12 @@ export default function AdminKits() {
   const sheet = (): Sheet => ({
     name: t('admin.nav.kits'),
     headers: [
-      t('admin.members.columns.code'), t('register.lastName'), t('register.firstName'), t('register.category'), t('register.phone'),
+      t('admin.members.columns.code'), t('kitOrders.buyer'), t('register.category'), t('kitOrders.phone'), t('kitOrders.email'),
       t('kitOrders.model'), t('kitOrders.size'), t('kitOrders.quantity'), t('kitOrders.note'), t('admin.members.columns.status'), t('admin.kits.ordered'),
     ],
     rows: rows.map((o) => [
-      o.member?.member_code, o.member?.last_name, o.member?.first_name, categoryLabel(o.member?.category, locale, o.member?.sex), o.member?.phone,
+      o.member?.member_code, o.member ? `${o.member.last_name ?? ''} ${o.member.first_name ?? ''}`.trim() : o.buyer_name,
+      o.member ? categoryLabel(o.member.category, locale, o.member.sex) : null, o.buyer_phone ?? o.member?.phone, o.buyer_email,
       kitLabel(o.kit), o.size, o.quantity, o.note, t(`kitOrders.status.${o.status}`), new Date(o.created_at),
     ]),
   });
@@ -127,7 +128,7 @@ export default function AdminKits() {
           <table className="w-full min-w-[760px] text-sm">
             <thead className="bg-muted/60 text-xs uppercase tracking-wide text-muted-foreground">
               <tr>
-                {[t('admin.members.columns.name'), t('kitOrders.model'), t('kitOrders.size'), t('kitOrders.quantity'), t('kitOrders.note'), t('admin.kits.ordered'), t('admin.members.columns.status')].map((h) => (
+                {[t('kitOrders.buyer'), t('kitOrders.model'), t('kitOrders.size'), t('kitOrders.quantity'), t('kitOrders.note'), t('admin.kits.ordered'), t('admin.members.columns.status')].map((h) => (
                   <th key={h} scope="col" className="px-4 py-3 text-start font-semibold">{h}</th>
                 ))}
               </tr>
@@ -141,7 +142,11 @@ export default function AdminKits() {
                         {o.member.last_name} {o.member.first_name}
                         <span className="block text-xs font-normal text-muted-foreground" dir="ltr">{o.member.member_code}</span>
                       </Link>
-                    ) : '—'}
+                    ) : (
+                      <span className="font-semibold">{o.buyer_name}</span>
+                    )}
+                    {o.buyer_phone && <a href={`tel:${o.buyer_phone}`} className="block text-xs text-muted-foreground hover:underline" dir="ltr">{o.buyer_phone}</a>}
+                    {o.buyer_email && <a href={`mailto:${o.buyer_email}`} className="block text-xs text-muted-foreground hover:underline" dir="ltr">{o.buyer_email}</a>}
                   </td>
                   <td className="px-4 py-2.5">{kitLabel(o.kit)}</td>
                   <td className="px-4 py-2.5 font-semibold">{o.size}</td>
