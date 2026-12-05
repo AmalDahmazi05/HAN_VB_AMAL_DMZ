@@ -66,6 +66,7 @@ Toute valeur égale à `'À MODIFIER'` est **automatiquement masquée** à l'éc
 | Règles d'âge des catégories d'inscription | `categories` (Mini ≤ 11, Minime ≤ 14, Cadet(te) ≤ 16, Junior ≤ 18, Seniors 19+) |
 | Catégories présentées sur l'accueil (vitrine, indépendante des règles) | `homeCats` |
 | Lieux d'entraînement | `locations` |
+| Tailles proposées à la commande de tenues (et activation) | `kitOrdering` |
 | Réseaux sociaux | `social` |
 
 Après modification : `npm run build` puis redéployez (ou poussez sur Git si le déploiement est automatique).
@@ -252,4 +253,5 @@ public/documents/       ← PDF de la saison
 - **Tableau de bord** : nombre de membres, dossiers en attente (mis en avant), répartition par catégorie et par sexe.
 - **Membres** : recherche, filtres (catégorie, sexe, statut, âge), tri, vue tableau ou cartes, exports Excel / CSV (filtres appliqués) et ZIP de saison.
 - **Fiche membre** : visionneuse de toutes les pièces (zoom, téléchargement, ZIP), boutons **Valider**, **Demander un complément**, **Refuser** (motif envoyé par e-mail et visible dans l'espace du membre).
+- **Tenues** : commandes passées par les membres (espace membre → « Mes tenues »), changement de statut, récapitulatif par taille pour le fournisseur, export Excel / CSV.
 - **Annonces**, **Séances** (planning), **Galerie**, **Messages** du formulaire de contact, **Rôles**, **Journal**, **Exports**.

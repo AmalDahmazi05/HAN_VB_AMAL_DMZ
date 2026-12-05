@@ -215,6 +215,13 @@ export const kits = [
   { key: 'men', label: { fr: 'Tenue Hommes', ar: 'لباس الرجال' }, desc: { fr: 'Noire et verte', ar: 'أسود وأخضر' }, image: 'kit-tenue-noire-hommes', tone: 'black' as const },
 ];
 
+/** Commande des tenues (espace membre) : tailles proposées — à adapter selon le fournisseur. */
+export const kitOrdering = {
+  enabled: true,
+  sizes: ['6 ans', '8 ans', '10 ans', '12 ans', '14 ans', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'],
+  maxQuantity: 5,
+};
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 11. ANNONCES PAR DÉFAUT — À MODIFIER
 //     Affichées sur l'accueil uniquement tant qu'aucune annonce publique n'existe

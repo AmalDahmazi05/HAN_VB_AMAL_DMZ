@@ -107,6 +107,20 @@ export interface GalleryPhoto {
   created_at: string;
 }
 
+export type KitOrderStatus = 'pending' | 'confirmed' | 'ready' | 'delivered' | 'cancelled';
+export interface KitOrder {
+  id: string;
+  member_id: string;
+  account_id: string | null;
+  kit: string;
+  size: string;
+  quantity: number;
+  note: string | null;
+  status: KitOrderStatus;
+  status_changed_at: string | null;
+  created_at: string;
+}
+
 export interface ContactMessage {
   id: string;
   name: string;

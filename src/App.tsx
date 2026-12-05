@@ -24,6 +24,7 @@ const Profile = lazy(() => import('@/pages/member/Profile'));
 const MemberFile = lazy(() => import('@/pages/member/MemberFile'));
 const Planning = lazy(() => import('@/pages/member/Planning'));
 const Announcements = lazy(() => import('@/pages/member/Announcements'));
+const KitOrders = lazy(() => import('@/pages/member/KitOrders'));
 const AdminLayout = lazy(() => import('@/pages/admin/AdminLayout'));
 const AdminDashboard = lazy(() => import('@/pages/admin/Dashboard'));
 const AdminMembers = lazy(() => import('@/pages/admin/Members'));
@@ -35,6 +36,7 @@ const AdminMessages = lazy(() => import('@/pages/admin/Messages'));
 const AdminRoles = lazy(() => import('@/pages/admin/Roles'));
 const AdminAudit = lazy(() => import('@/pages/admin/Audit'));
 const AdminExports = lazy(() => import('@/pages/admin/Exports'));
+const AdminKits = lazy(() => import('@/pages/admin/AdminKits'));
 const Privacy = lazy(() => import('@/pages/Privacy'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
@@ -104,6 +106,7 @@ export function App() {
                     <Route path="espace/dossier/:id" element={<RequireAuth><MemberFile /></RequireAuth>} />
                     <Route path="planning" element={<RequireAuth><Planning /></RequireAuth>} />
                     <Route path="annonces" element={<RequireAuth><Announcements /></RequireAuth>} />
+                    <Route path="espace/tenues" element={<RequireAuth><KitOrders /></RequireAuth>} />
                     <Route path="admin" element={<RequireRole role="admin"><AdminLayout /></RequireRole>}>
                       <Route index element={<AdminDashboard />} />
                       <Route path="membres" element={<AdminMembers />} />
@@ -115,6 +118,7 @@ export function App() {
                       <Route path="roles" element={<AdminRoles />} />
                       <Route path="journal" element={<AdminAudit />} />
                       <Route path="exports" element={<AdminExports />} />
+                      <Route path="tenues" element={<AdminKits />} />
                     </Route>
                     <Route path="*" element={<NotFound />} />
                   </Route>

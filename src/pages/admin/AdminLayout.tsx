@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { CalendarDays, FileArchive, History, Images, LayoutDashboard, Mail, Megaphone, ShieldCheck, Users } from 'lucide-react';
+import { CalendarDays, FileArchive, History, Images, LayoutDashboard, Mail, Megaphone, ShieldCheck, Shirt, Users } from 'lucide-react';
 import { useI18n, type TKey } from '@/i18n';
 import { cn } from '@/lib/utils';
 import { Crescent } from '@/components/brand/Crescent';
@@ -9,6 +9,7 @@ const NAV: { to: string; key: TKey; Icon: typeof Users; end?: boolean }[] = [
   { to: '/admin/membres', key: 'admin.nav.members', Icon: Users },
   { to: '/admin/annonces', key: 'admin.nav.announcements', Icon: Megaphone },
   { to: '/planning', key: 'admin.nav.sessions', Icon: CalendarDays },
+  { to: '/admin/tenues', key: 'admin.nav.kits', Icon: Shirt },
   { to: '/admin/galerie', key: 'admin.nav.gallery', Icon: Images },
   { to: '/admin/messages', key: 'admin.nav.messages', Icon: Mail },
   { to: '/admin/roles', key: 'admin.nav.roles', Icon: ShieldCheck },

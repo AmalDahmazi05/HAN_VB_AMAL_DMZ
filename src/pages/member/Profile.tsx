@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, KeyRound, Mail, Plus, UserPlus } from 'lucide-react';
+import { ArrowRight, KeyRound, Mail, Plus, Shirt, UserPlus } from 'lucide-react';
 import { useI18n } from '@/i18n';
 import { useAuth } from '@/hooks/useAuth';
 import { useMyMembers } from '@/hooks/useMembers';
@@ -24,9 +24,14 @@ export default function Profile() {
       title={t('profile.hello', { name: name.split(' ')[0] })}
       subtitle={t('profile.myMembersHint')}
       actions={
-        <Button asChild variant="vivid">
-          <Link to="/inscription"><UserPlus /> {t('profile.addMember')}</Link>
-        </Button>
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="vivid">
+            <Link to="/inscription"><UserPlus /> {t('profile.addMember')}</Link>
+          </Button>
+          <Button asChild variant="outline-white">
+            <Link to="/espace/tenues"><Shirt /> {t('kitOrders.title')}</Link>
+          </Button>
+        </div>
       }
     >
       <h2 className="sr-only">{t('profile.myMembers')}</h2>

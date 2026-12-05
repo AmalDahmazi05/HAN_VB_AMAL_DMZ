@@ -178,3 +178,38 @@ reset role;
 -- Le journal ne contient aucune donnée personnelle (noms, e-mails des dossiers)
 select pg_temp.ok(not exists (select 1 from public.audit_log where details::text ilike '%Yasmine%' or details::text ilike '%p@club.test%'),
   'aucune donnée personnelle dans le journal d''audit');
+
+-- ═══ COMMANDES DE TENUES ════════════════════════════════════════════════════
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
+set role authenticated;
+insert into public.members (first_name, last_name, account_id, status) values ('Kit', 'Test', '00000000-0000-0000-0000-00000000000b', 'pending');
+reset role;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
+set role authenticated;
+insert into public.kit_orders (member_id, kit, size, status) select id, 'men', 'M', 'delivered' from public.members where first_name = 'Kit';
+select pg_temp.ok((select status from public.kit_orders) = 'pending', 'tenue : un membre inscrit peut commander (statut forcé « en attente »)');
+select pg_temp.fails($$insert into public.kit_orders (member_id, kit, size) select id, 'men', 'M' from public.members where first_name = 'Nouveau'$$,
+  'tenue : un brouillon (dossier non envoyé) ne peut pas commander');
+select pg_temp.fails($$update public.kit_orders set status = 'confirmed'$$, 'tenue : le membre ne peut pas confirmer lui-même');
+select pg_temp.fails($$update public.kit_orders set size = 'XL'$$, 'tenue : le membre ne peut pas modifier la commande');
+reset role;
+
+select set_config('test.kit_member', (select id::text from public.members where first_name = 'Kit'), false);
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000d', false);
+set role authenticated;
+select pg_temp.ok((select count(*) from public.kit_orders) = 0, 'tenue : un autre compte ne voit pas les commandes');
+select pg_temp.fails(format('insert into public.kit_orders (member_id, kit, size) values (%L, %L, %L)', current_setting('test.kit_member'), 'men', 'M'),
+  'tenue : impossible de commander pour le dossier d''un autre');
+reset role;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
+set role authenticated;
+update public.kit_orders set status = 'confirmed';
+select pg_temp.ok((select status_changed_at is not null from public.kit_orders where status = 'confirmed'), 'tenue : l''administrateur fait évoluer le statut');
+reset role;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b', false);
+set role authenticated;
+select pg_temp.fails($$update public.kit_orders set status = 'cancelled'$$, 'tenue : une commande confirmée ne peut plus être annulée par le membre');
+reset role;

@@ -1,5 +1,9 @@
 import { useI18n } from '@/i18n';
-import { kits } from '@/config/club';
+import { Link } from 'react-router-dom';
+import { Shirt } from 'lucide-react';
+import { kitOrdering, kits } from '@/config/club';
+import { Button } from '@/components/ui/button';
+import { Magnetic } from '@/components/brand/Magnetic';
 import { SectionHeading } from '@/components/brand/SectionHeading';
 import { Reveal } from '@/components/brand/Reveal';
 import { ResponsiveImage } from '@/components/brand/ResponsiveImage';
@@ -46,6 +50,15 @@ export function Kits() {
             </Reveal>
           ))}
         </div>
+        {kitOrdering.enabled && (
+          <div className="mt-12 flex justify-center">
+            <Magnetic>
+              <Button asChild size="xl" variant="vivid">
+                <Link to="/espace/tenues"><Shirt /> {t('kitOrders.cta')}</Link>
+              </Button>
+            </Magnetic>
+          </div>
+        )}
       </div>
     </section>
   );
