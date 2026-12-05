@@ -77,7 +77,9 @@ export const presentation = {
     quote: { fr: TODO as string, ar: TODO as string },
   },
   /** Palmarès : ajoutez une ligne par titre. Laisser vide = section masquée. */
-  honours: [] as { year: string; title: Bilingual }[],
+  honours: [
+    { year: '2026', title: { fr: "Championnes de la Ligue de l'Oriental (Cadettes)", ar: 'بطلات عصبة الشرق (الفتيات)' } },
+  ] as { year: string; title: Bilingual }[],
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
