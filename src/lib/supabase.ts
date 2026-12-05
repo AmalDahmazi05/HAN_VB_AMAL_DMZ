@@ -28,6 +28,8 @@ export const BUCKETS = {
 export const SIGNED_URL_TTL = 120;
 
 export function publicUrl(bucket: string, path: string) {
+  // Fichier servi par le site lui-même (ex. photos fournies par le club)
+  if (path.startsWith('/')) return path;
   return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
