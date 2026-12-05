@@ -1,0 +1,196 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   HANVB — Design system « Croissant & Ligne de court »
+   ────────────────────────────────────────────────────────────────────────────
+   Signature visuelle (à tenir sur toutes les pages) :
+   1. LA LIGNE      : lignes de terrain blanches/vertes qui se tracent au scroll
+                      (CourtLines) et soulignent les titres (.court-underline).
+   2. LE CROISSANT  : l'arc du logo, utilisé en ornement, en masque d'image,
+                      en indicateur de progression et en puce de liste.
+   3. LE FILET      : maillage en filigrane (.net-mesh) derrière les sections.
+   4. LA COUPE      : séparateurs en diagonale / courbe façon maillot (SectionDivider).
+   5. LE ZELLIGE    : étoile à 8 branches très discrète (.zellige) + grain (.grain).
+   6. LE CHIFFRE    : typographie XXL condensée (Big Shoulders / Cairo 900),
+                      comme les numéros de maillot.
+   ════════════════════════════════════════════════════════════════════════════ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 140 30% 98%;
+    --foreground: 155 30% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 155 30% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 155 30% 7%;
+    --primary: 154 63% 21%; /* #14573A */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 142 45% 94%; /* vert très clair */
+    --secondary-foreground: 154 63% 18%;
+    --muted: 140 20% 94%;
+    --muted-foreground: 155 12% 34%;
+    --accent: 148 68% 38%; /* #1FA35C */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 145 18% 86%;
+    --input: 145 18% 80%;
+    --ring: 148 68% 38%;
+    --radius: 1.5rem;
+    --header-h: 4.5rem;
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: 150 40% 4%; /* noir / vert profond */
+    --foreground: 140 25% 95%;
+    --card: 154 50% 8%;
+    --card-foreground: 140 25% 95%;
+    --popover: 154 50% 8%;
+    --popover-foreground: 140 25% 95%;
+    --primary: 148 68% 42%;
+    --primary-foreground: 150 40% 4%;
+    --secondary: 154 45% 12%;
+    --secondary-foreground: 140 40% 88%;
+    --muted: 154 30% 12%;
+    --muted-foreground: 145 12% 68%;
+    --accent: 148 68% 42%;
+    --accent-foreground: 150 40% 4%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 154 30% 16%;
+    --input: 154 30% 22%;
+    --ring: 148 68% 48%;
+    color-scheme: dark;
+  }
+
+  * { @apply border-border; }
+  html { -webkit-tap-highlight-color: transparent; scroll-padding-top: calc(var(--header-h) + 1rem); }
+  body { @apply bg-background text-foreground font-sans antialiased; font-feature-settings: 'cv11', 'ss01'; }
+
+  /* Arabe : Cairo partout, interlignage plus généreux, pas de lettrage serré */
+  [dir='rtl'] body, [dir='rtl'] .font-display { font-family: 'Cairo Variable', Tahoma, sans-serif; }
+  [dir='rtl'] .font-display { font-weight: 900; letter-spacing: 0; }
+  [dir='rtl'] { line-height: 1.75; }
+
+  .font-display { font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; }
+
+  /* Focus visible, net et cohérent (accessibilité clavier) */
+  :focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 0.5rem; }
+  ::selection { background: #1FA35C; color: #fff; }
+
+  /* Saut au contenu */
+  .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:m-3 focus:rounded-full focus:bg-primary focus:px-5 focus:py-3 focus:text-primary-foreground; }
+}
+
+@layer components {
+  /* Carte « verre » : glassmorphism sobre */
+  .glass {
+    @apply border border-white/15 bg-white/10 shadow-lg backdrop-blur-xl;
+  }
+  .glass-light {
+    @apply border border-white/60 bg-white/70 shadow-lg backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+
+  /* Section vert foncé (maillot noir → vert) */
+  .section-deep {
+    @apply relative isolate overflow-hidden text-white;
+    background: radial-gradient(120% 80% at 80% 0%, #1fa35c33 0%, transparent 60%), linear-gradient(170deg, #0a0f0c 0%, #0c2c1e 45%, #14573a 100%);
+  }
+  /* Dégradé maillot blanc → vert */
+  .grad-white-green { background: linear-gradient(180deg, #ffffff 0%, #e7f6ec 45%, #1fa35c 100%); }
+  .grad-black-green { background: linear-gradient(180deg, #0a0f0c 0%, #0a0f0c 30%, #1fa35c 100%); }
+  .text-grad { @apply bg-clip-text text-transparent; background-image: linear-gradient(100deg, #ffffff 0%, #9be7bd 45%, #1fa35c 100%); }
+  .text-grad-dark { @apply bg-clip-text text-transparent; background-image: linear-gradient(100deg, #0a0f0c 0%, #14573a 50%, #1fa35c 100%); }
+  .dark .text-grad-dark { background-image: linear-gradient(100deg, #ffffff 0%, #9be7bd 50%, #1fa35c 100%); }
+
+  /* Le filet : maillage en filigrane */
+  .net-mesh {
+    background-image:
+      repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 22px),
+      repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 22px);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+
+  /* Le zellige : étoile à 8 branches (rub el hizb) très discrète */
+  .zellige {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%231FA35C' stroke-width='1'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3Cpath d='M0 32h8M56 32h8M32 0v8M32 56v8'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+
+  /* Grain de texture léger */
+  .grain::after {
+    content: '';
+    @apply pointer-events-none absolute inset-0 opacity-[0.07] mix-blend-overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Soulignement « ligne de court » sous les titres */
+  .court-underline { @apply relative inline-block; }
+  .court-underline::after {
+    content: '';
+    @apply absolute -bottom-2 h-[5px] rounded-full bg-accent;
+    inset-inline-start: 0;
+    width: 3.5rem;
+    box-shadow: 4.5rem 0 0 -1px hsl(var(--accent) / 0.35);
+  }
+
+  /* Puce en croissant */
+  .crescent-dot {
+    @apply inline-block h-3 w-3 shrink-0 rounded-full;
+    box-shadow: inset 4px -2px 0 0 hsl(var(--accent));
+  }
+  [dir='rtl'] .crescent-dot { box-shadow: inset -4px -2px 0 0 hsl(var(--accent)); }
+
+  /* Sur-titre de section, style dossard */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3.5 py-1 text-xs font-bold uppercase tracking-[0.18em] text-primary dark:text-accent;
+  }
+  [dir='rtl'] .eyebrow { letter-spacing: 0; @apply text-sm; }
+
+  .section { @apply relative py-20 md:py-28; }
+  .section-title { @apply font-display text-4xl leading-[0.95] md:text-6xl lg:text-7xl; }
+
+  /* Lien souligné animé */
+  .link-underline { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 2px; transition: background-size .3s ease; }
+  .link-underline:hover { background-size: 100% 2px; }
+  [dir='rtl'] .link-underline { background-position: 100% 100%; }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .backface-hidden { backface-visibility: hidden; }
+  .flip-rtl { transform: scaleX(1); }
+  [dir='rtl'] .flip-rtl { transform: scaleX(-1); }
+}
+
+/* Curseur personnalisé (desktop) : on masque le curseur natif uniquement quand il est actif */
+html.has-custom-cursor, html.has-custom-cursor a, html.has-custom-cursor button { cursor: none; }
+html.has-custom-cursor input, html.has-custom-cursor textarea, html.has-custom-cursor select { cursor: auto; }
+
+/* Lenis (scroll fluide) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* View Transitions : fondu croisé + glissement léger entre pages */
+::view-transition-old(root) { animation: 220ms ease both vt-out; }
+::view-transition-new(root) { animation: 320ms ease both vt-in; }
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Respect de prefers-reduced-motion : on coupe toutes les animations décoratives */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Impression (carte de membre, récapitulatif) */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff; }
+}
