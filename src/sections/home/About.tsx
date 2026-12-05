@@ -1,17 +1,14 @@
-import { Award, Quote } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { useI18n } from '@/i18n';
-import { club, isSet, presentation } from '@/config/club';
+import { club, presentation } from '@/config/club';
 import { SectionHeading } from '@/components/brand/SectionHeading';
 import { Reveal } from '@/components/brand/Reveal';
 import { ResponsiveImage } from '@/components/brand/ResponsiveImage';
 import { Crescent, CrescentArc } from '@/components/brand/Crescent';
-import { TiltCard } from '@/components/brand/TiltCard';
 
-/** Présentation du club en bento grid : texte, photo, président, valeurs, palmarès. */
+/** Présentation du club en bento grid : texte, photo, valeurs, palmarès. */
 export function About() {
   const { t, pick } = useI18n();
-  const p = presentation.president;
-  const hasPresident = isSet(p.name);
   return (
     <section id="club" aria-labelledby="club-title" className="section zellige-bg relative overflow-hidden">
       <div className="zellige pointer-events-none absolute inset-0 opacity-[0.035]" aria-hidden />
@@ -48,29 +45,8 @@ export function About() {
             <p className="absolute bottom-6 start-6 font-display text-4xl text-white">{pick(club.slogan)}</p>
           </Reveal>
 
-          {/* Président */}
-          <Reveal delay={0.15} className="md:col-span-2">
-            <TiltCard className="h-full">
-              <div className="section-deep h-full rounded-5xl p-8">
-                <Quote className="h-10 w-10 text-hn-vivid" aria-hidden />
-                <h3 className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-white/60">{t('home.about.president')}</h3>
-                {hasPresident ? (
-                  <div className="mt-4 flex items-center gap-4">
-                    {isSet(p.photo) && <img src={p.photo} alt="" loading="lazy" className="h-16 w-16 rounded-full object-cover ring-2 ring-hn-vivid" />}
-                    <div>
-                      <p className="text-2xl font-bold">{p.name}</p>
-                      {isSet(p.quote.fr) && <p className="mt-2 text-white/75">« {pick(p.quote)} »</p>}
-                    </div>
-                  </div>
-                ) : (
-                  <p className="mt-4 text-lg text-white/80">{pick(club.name)}</p>
-                )}
-              </div>
-            </TiltCard>
-          </Reveal>
-
           {/* Palmarès */}
-          <Reveal delay={0.2} className="relative overflow-hidden rounded-5xl bg-hn-vivid p-8 text-hn-ink md:col-span-2">
+          <Reveal delay={0.2} className="relative overflow-hidden rounded-5xl bg-hn-vivid p-8 text-hn-ink md:col-span-4">
             <Award className="h-10 w-10" aria-hidden />
             <h3 className="mt-4 text-xs font-bold uppercase tracking-[0.2em] text-hn-ink/70">{t('home.about.honours')}</h3>
             {presentation.honours.length > 0 ? (
