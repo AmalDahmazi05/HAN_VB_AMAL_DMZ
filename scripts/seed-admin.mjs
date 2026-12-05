@@ -64,4 +64,4 @@ if (error) {
   console.error("Attribution du rôle impossible :", error.message);
   process.exit(1);
 }
-console.log('✔ Rôle « admin » attribué. Connectez-vous puis changez le mot de passe depuis « Mot de passe oublié » si besoin.');
+console.log('✔ Rôle « admin » attribué. Connectez-vous ; le mot de passe peut être changé depuis « Mon espace » → « Changer de mot de passe ».');

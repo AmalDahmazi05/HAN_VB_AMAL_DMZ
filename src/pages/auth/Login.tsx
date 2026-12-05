@@ -47,8 +47,7 @@ export default function Login() {
         </Field>
         {formError && <p role="alert" className="rounded-2xl bg-destructive/10 p-3 text-sm font-medium text-destructive">{t(formError)}</p>}
         <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>{t('auth.login')}</Button>
-        <div className="flex flex-wrap justify-between gap-2 text-sm">
-          <Link to="/mot-de-passe-oublie" className="font-semibold text-primary underline-offset-4 hover:underline dark:text-accent">{t('auth.forgot')}</Link>
+        <div className="flex flex-wrap justify-center gap-2 text-sm">
           <span>
             {t('auth.noAccount')}{' '}
             <Link to="/creer-un-compte" state={loc.state} className="font-semibold text-primary underline-offset-4 hover:underline dark:text-accent">{t('auth.signup')}</Link>

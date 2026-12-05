@@ -18,7 +18,6 @@ import Home from '@/pages/Home';
 // Pages chargées à la demande (code-splitting : accueil ultra léger)
 const Login = lazy(() => import('@/pages/auth/Login'));
 const Signup = lazy(() => import('@/pages/auth/Signup'));
-const ForgotPassword = lazy(() => import('@/pages/auth/ForgotPassword'));
 const ResetPassword = lazy(() => import('@/pages/auth/ResetPassword'));
 const Register = lazy(() => import('@/pages/member/Register'));
 const Profile = lazy(() => import('@/pages/member/Profile'));
@@ -97,7 +96,6 @@ export function App() {
                     <Route index element={<Home />} />
                     <Route path="connexion" element={<Login />} />
                     <Route path="creer-un-compte" element={<Signup />} />
-                    <Route path="mot-de-passe-oublie" element={<ForgotPassword />} />
                     <Route path="reinitialiser" element={<ResetPassword />} />
                     <Route path="confidentialite" element={<Privacy />} />
                     <Route path="inscription" element={<RequireAuth><Register /></RequireAuth>} />

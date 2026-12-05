@@ -31,7 +31,7 @@ export default function ResetPassword() {
       {!user ? (
         <div className="space-y-4 text-center">
           <p className="text-destructive">{t('auth.errors.linkExpired')}</p>
-          <Button asChild variant="outline"><Link to="/mot-de-passe-oublie">{t('auth.sendLink')}</Link></Button>
+          <Button asChild variant="outline"><Link to="/connexion">{t('auth.login')}</Link></Button>
         </div>
       ) : (
         <form
