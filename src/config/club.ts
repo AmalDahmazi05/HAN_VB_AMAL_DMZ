@@ -88,7 +88,8 @@ export const presentation = {
 export const stats = {
   members: TODO as number | typeof TODO,
   teams: TODO as number | typeof TODO,
-  categories: 6 as number | typeof TODO,
+  // 5 catégories : Mini-volley, Minime, Cadet, Junior, Senior (Senior Homme et Senior Femme comptent pour une)
+  categories: 5 as number | typeof TODO,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
