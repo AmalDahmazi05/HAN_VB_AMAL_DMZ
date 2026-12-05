@@ -18,10 +18,23 @@ export function CourtLines({ className, tone = 'light' }: { className?: string; 
   const common = { stroke: color, strokeWidth: 2, fill: 'none', style: { pathLength: len } };
   return (
     <svg ref={ref} viewBox="0 0 900 450" className={cn('pointer-events-none', className)} aria-hidden preserveAspectRatio="xMidYMid slice">
-      <motion.rect x="20" y="20" width="860" height="410" rx="4" {...common} />
-      <motion.path d="M450 20V430" {...common} strokeWidth={4} />
-      <motion.path d="M306 20V430M594 20V430" {...common} strokeDasharray="1 0" />
-      <motion.path d="M450 225m-46 0a46 46 0 1 0 92 0a46 46 0 1 0 -92 0" {...common} />
+      {/* Terrain 18 × 9 m vu de dessus (échelle : 40 unités = 1 m) */}
+      <motion.rect x="90" y="45" width="720" height="360" {...common} />
+      {/* Lignes d'attaque à 3 m du filet, prolongées en pointillés hors du terrain */}
+      <motion.path d="M330 45V405M570 45V405" {...common} />
+      <motion.path d="M330 45V15M330 405V435M570 45V15M570 405V435" {...common} strokeDasharray="6 8" />
+      {/* Ligne centrale + filet (bande maillée) */}
+      <motion.path d="M450 45V405" {...common} />
+      <motion.path d="M444 25V425M456 25V425" {...common} strokeWidth={1} />
+      <motion.path d="M444 25H456M444 425H456" {...common} strokeWidth={1} />
+      {Array.from({ length: 20 }, (_, i) => (
+        <motion.path key={i} d={`M444 ${25 + i * 20}L456 ${45 + i * 20}M456 ${25 + i * 20}L444 ${45 + i * 20}`} {...common} strokeWidth={0.8} />
+      ))}
+      {/* Poteaux du filet, hors du terrain */}
+      <motion.circle cx="450" cy="18" r="7" {...common} strokeWidth={3} />
+      <motion.circle cx="450" cy="432" r="7" {...common} strokeWidth={3} />
+      {/* Zones de service : petits traits derrière les lignes de fond */}
+      <motion.path d="M70 45H90M70 405H90M810 45H830M810 405H830" {...common} />
     </svg>
   );
 }

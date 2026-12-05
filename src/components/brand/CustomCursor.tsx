@@ -1,5 +1,6 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { VOLLEY_SEAMS } from './VolleyParticles';
 import { useFinePointer, useReducedMotion } from '@/hooks/useReducedMotion';
 
 /**
@@ -52,9 +53,9 @@ export function CustomCursor() {
         className="absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-hn-vivid mix-blend-difference transition-[width,height,background-color] duration-200"
         style={{ x: sx, y: sy, width: hover ? 56 : 32, height: hover ? 56 : 32, backgroundColor: hover ? 'rgba(31,163,92,.18)' : 'transparent', scale: down ? 0.85 : 1 }}
       >
-        {/* coutures du ballon */}
-        <svg viewBox="0 0 32 32" className="h-full w-full opacity-60" fill="none" stroke="#1FA35C" strokeWidth="1.2">
-          <path d="M16 2c4 5 4 23 0 28M3 11c8 2 19 0 26-3M4 22c7-4 18-4 25 1" />
+        {/* panneaux d'un ballon de volley */}
+        <svg viewBox="2 2 20 20" className="h-full w-full opacity-70" fill="none" stroke="#1FA35C" strokeWidth="1" strokeLinecap="round">
+          {VOLLEY_SEAMS.map((d) => <path key={d} d={d} />)}
         </svg>
       </motion.div>
     </div>
