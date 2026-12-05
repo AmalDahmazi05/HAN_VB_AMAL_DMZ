@@ -47,14 +47,15 @@ export default function Signup() {
           className="space-y-5"
           onSubmit={handleSubmit(async (v) => {
             setFormError(null);
-            const { error } = await supabase.auth.signUp({
+            const { data, error } = await supabase.auth.signUp({
               email: v.email,
               password: v.password,
               // Langue mémorisée → e-mails envoyés dans la bonne langue
               options: { data: { full_name: v.fullName, locale }, emailRedirectTo: `${SITE_URL}/espace` },
             });
             if (error) setFormError(errorKey(error));
-            else setDone(true);
+            // Sans vérification d'e-mail (réglage Supabase), la session est ouverte tout de suite → redirection vers l'espace
+            else if (!data.session) setDone(true);
           })}
         >
           <Field label={t('auth.fullName')} htmlFor="fullName" required error={e(errors.fullName?.message)}>
