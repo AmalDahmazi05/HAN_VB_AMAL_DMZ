@@ -22,7 +22,6 @@ const ResetPassword = lazy(() => import('@/pages/auth/ResetPassword'));
 const Register = lazy(() => import('@/pages/member/Register'));
 const Profile = lazy(() => import('@/pages/member/Profile'));
 const MemberFile = lazy(() => import('@/pages/member/MemberFile'));
-const Planning = lazy(() => import('@/pages/member/Planning'));
 const Announcements = lazy(() => import('@/pages/member/Announcements'));
 const KitOrders = lazy(() => import('@/pages/member/KitOrders'));
 const AdminLayout = lazy(() => import('@/pages/admin/AdminLayout'));
@@ -30,7 +29,6 @@ const AdminDashboard = lazy(() => import('@/pages/admin/Dashboard'));
 const AdminMembers = lazy(() => import('@/pages/admin/Members'));
 const AdminMemberDetail = lazy(() => import('@/pages/admin/MemberDetail'));
 const AdminAnnouncements = lazy(() => import('@/pages/admin/AdminAnnouncements'));
-const AdminSessions = lazy(() => import('@/pages/admin/AdminSessions'));
 const AdminGallery = lazy(() => import('@/pages/admin/AdminGallery'));
 const AdminMessages = lazy(() => import('@/pages/admin/Messages'));
 const AdminRoles = lazy(() => import('@/pages/admin/Roles'));
@@ -104,7 +102,7 @@ export function App() {
                     <Route path="inscription/:memberId" element={<RequireAuth><Register /></RequireAuth>} />
                     <Route path="espace" element={<RequireAuth><Profile /></RequireAuth>} />
                     <Route path="espace/dossier/:id" element={<RequireAuth><MemberFile /></RequireAuth>} />
-                    <Route path="planning" element={<RequireAuth><Planning /></RequireAuth>} />
+                    <Route path="planning" element={<Navigate to="/espace" replace />} />
                     <Route path="annonces" element={<RequireAuth><Announcements /></RequireAuth>} />
                     <Route path="commander-une-tenue" element={<KitOrders />} />
                     <Route path="espace/tenues" element={<Navigate to="/commander-une-tenue" replace />} />
@@ -113,7 +111,7 @@ export function App() {
                       <Route path="membres" element={<AdminMembers />} />
                       <Route path="membres/:id" element={<AdminMemberDetail />} />
                       <Route path="annonces" element={<AdminAnnouncements />} />
-                      <Route path="seances" element={<AdminSessions />} />
+                      <Route path="seances" element={<Navigate to="/admin" replace />} />
                       <Route path="galerie" element={<AdminGallery />} />
                       <Route path="messages" element={<AdminMessages />} />
                       <Route path="roles" element={<AdminRoles />} />

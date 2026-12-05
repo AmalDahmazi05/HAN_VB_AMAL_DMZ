@@ -140,7 +140,7 @@ export const fr = {
       eyebrow: "Lieux d'entraînement",
       title: 'Où nous trouver',
       map: "Voir l'itinéraire",
-      note: "Les horaires de chaque catégorie sont publiés dans le planning de l'espace membre.",
+      note: "Les horaires de chaque catégorie sont communiqués par les entraîneurs.",
     },
     follow: {
       eyebrow: 'Suivez-nous',

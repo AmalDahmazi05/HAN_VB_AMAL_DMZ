@@ -243,8 +243,8 @@ export const fallbackAnnouncements = [
     id: 'cfg-2', // À MODIFIER
     title: { fr: 'Reprise des entraînements', ar: 'استئناف التداريب' },
     body: {
-      fr: "Les séances reprennent à la Salle omnisport de Nador. Le planning détaillé de chaque catégorie est disponible dans l'espace membre.",
-      ar: 'تستأنف الحصص بالقاعة المتعددة الرياضات بالناظور. البرنامج المفصل لكل فئة متوفر في فضاء الأعضاء.',
+      fr: "Les séances reprennent à la Salle omnisport de Nador. Les horaires de chaque catégorie sont communiqués par les entraîneurs.",
+      ar: 'تستأنف الحصص بالقاعة المتعددة الرياضات بالناظور. يُبلّغ المدربون مواعيد كل فئة.',
     },
     date: '2026-09-08',
     important: false,

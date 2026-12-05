@@ -35,7 +35,6 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link className="link-underline" to="/inscription">{t('nav.join')}</Link></li>
               <li><Link className="link-underline" to="/connexion">{t('nav.memberArea')}</Link></li>
-              <li><Link className="link-underline" to="/planning">{t('nav.planning')}</Link></li>
               <li><Link className="link-underline" to="/annonces">{t('nav.announcements')}</Link></li>
               <li><Link className="link-underline" to="/confidentialite">{t('home.footer.privacy')}</Link></li>
             </ul>

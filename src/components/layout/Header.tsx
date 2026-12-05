@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarDays, LogOut, Megaphone, Menu, Shield, User, X, Shirt } from 'lucide-react';
+import { LogOut, Megaphone, Menu, Shield, User, X, Shirt } from 'lucide-react';
 import { useI18n, type TKey } from '@/i18n';
 import { useAuth } from '@/hooks/useAuth';
 import { LogoImage } from '@/components/brand/ResponsiveImage';
@@ -99,9 +99,6 @@ export function Header() {
                 <DropdownMenuItem onSelect={() => navigate('/espace')}>
                   <User /> {t('nav.profile')}
                 </DropdownMenuItem>
-                <DropdownMenuItem onSelect={() => navigate('/planning')}>
-                  <CalendarDays /> {t('nav.planning')}
-                </DropdownMenuItem>
                 <DropdownMenuItem onSelect={() => navigate('/commander-une-tenue')}>
                   <Shirt /> {t('kitOrders.nav')}
                 </DropdownMenuItem>
@@ -179,9 +176,6 @@ export function Header() {
                       <Link to="/espace">{t('nav.profile')}</Link>
                     </Button>
                     <div className="grid grid-cols-2 gap-3">
-                      <Button asChild variant="outline-white">
-                        <Link to="/planning">{t('nav.planning')}</Link>
-                      </Button>
                       <Button asChild variant="outline-white">
                         <Link to="/commander-une-tenue">{t('kitOrders.nav')}</Link>
                       </Button>
