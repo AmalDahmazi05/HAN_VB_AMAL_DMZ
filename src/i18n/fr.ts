@@ -479,6 +479,8 @@ export const fr = {
       empty: "Aucune photo ajoutée : l'accueil affiche les photos par défaut.",
       uploaded: 'Photo ajoutée',
       deleteConfirm: 'Retirer cette photo de la galerie ?',
+      moveUp: 'Monter',
+      moveDown: 'Descendre',
     },
     messages: {
       empty: 'Aucun message.',
@@ -486,6 +488,7 @@ export const fr = {
       handled: 'Traité',
       reply: 'Répondre par e-mail',
       unhandledOnly: 'Non traités uniquement',
+      reopen: 'Rouvrir',
     },
     roles: {
       intro: "Attribuez les rôles « entraîneur » et « administrateur ». Un entraîneur ne voit que les catégories qui lui sont confiées.",
@@ -510,6 +513,10 @@ export const fr = {
       none: 'Aucun export automatique pour le moment.',
       runNow: "Lancer un export maintenant",
       started: "Export lancé. Un lien vous sera envoyé par e-mail à la fin.",
+      weekly: 'Export hebdomadaire automatique',
+      manual: 'Export manuel',
+      files: 'fichiers',
+      status: { running: 'En cours', done: 'Terminé', error: 'Erreur' },
     },
   },
   privacy: {

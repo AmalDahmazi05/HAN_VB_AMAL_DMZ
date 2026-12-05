@@ -479,6 +479,8 @@ export const ar: Dictionary = {
       empty: 'لم تتم إضافة أي صورة: تعرض الصفحة الرئيسية الصور الافتراضية.',
       uploaded: 'تمت إضافة الصورة',
       deleteConfirm: 'إزالة هذه الصورة من المعرض؟',
+      moveUp: 'إلى الأعلى',
+      moveDown: 'إلى الأسفل',
     },
     messages: {
       empty: 'لا توجد رسائل.',
@@ -486,6 +488,7 @@ export const ar: Dictionary = {
       handled: 'تمت المعالجة',
       reply: 'الرد عبر البريد',
       unhandledOnly: 'غير المعالجة فقط',
+      reopen: 'إعادة الفتح',
     },
     roles: {
       intro: 'امنح دور «مدرب» أو «مسؤول». لا يرى المدرب إلا الفئات المسندة إليه.',
@@ -510,6 +513,10 @@ export const ar: Dictionary = {
       none: 'لا يوجد أي تصدير تلقائي حالياً.',
       runNow: 'إطلاق تصدير الآن',
       started: 'تم إطلاق التصدير. سيصلك رابط عبر البريد عند الانتهاء.',
+      weekly: 'تصدير أسبوعي تلقائي',
+      manual: 'تصدير يدوي',
+      files: 'ملفات',
+      status: { running: 'قيد التنفيذ', done: 'مكتمل', error: 'خطأ' },
     },
   },
   privacy: {
