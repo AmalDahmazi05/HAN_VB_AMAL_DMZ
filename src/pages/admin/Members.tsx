@@ -107,8 +107,8 @@ export default function Members() {
             <option value="M">{t('sex.M')}</option>
             <option value="F">{t('sex.F')}</option>
           </NativeSelect>
-          <Input type="number" min={0} max={99} inputMode="numeric" value={get('ageMin')} onChange={(e) => set('ageMin', e.target.value)} placeholder={t('admin.members.ageMin')} aria-label={t('admin.members.ageMin')} className="w-24" />
-          <Input type="number" min={0} max={99} inputMode="numeric" value={get('ageMax')} onChange={(e) => set('ageMax', e.target.value)} placeholder={t('admin.members.ageMax')} aria-label={t('admin.members.ageMax')} className="w-24" />
+          <Input type="number" min={0} max={99} inputMode="numeric" value={get('ageMin')} onChange={(e) => set('ageMin', e.target.value)} placeholder={t('admin.members.ageMin')} aria-label={t('admin.members.ageMin')} className="w-32" />
+          <Input type="number" min={0} max={99} inputMode="numeric" value={get('ageMax')} onChange={(e) => set('ageMax', e.target.value)} placeholder={t('admin.members.ageMax')} aria-label={t('admin.members.ageMax')} className="w-32" />
           <NativeSelect aria-label={t('admin.members.sort')} value={get('tri') || 'recent'} onChange={(e) => set('tri', e.target.value === 'recent' ? '' : e.target.value)} className="w-auto">
             <option value="recent">{t('admin.members.sortRecent')}</option>
             <option value="name">{t('admin.members.sortName')}</option>
