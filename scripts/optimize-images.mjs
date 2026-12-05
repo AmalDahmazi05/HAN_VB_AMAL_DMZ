@@ -2,7 +2,8 @@
  * Génère les variantes optimisées des images du club (AVIF + WebP + JPG de repli)
  * en plusieurs largeurs, les icônes PWA et l'image Open Graph.
  *
- * Sources : assets-src/*.jpg (remplaçables : gardez les mêmes noms de fichiers)
+ * Sources : assets-src/*.jpg|png (remplaçables : gardez les mêmes noms de fichiers).
+ *           Les PNG transparents (kit-*.png) gardent leur transparence (repli PNG).
  * Sorties  : public/images/<nom>-<largeur>.<avif|webp|jpg>
  * Usage    : npm run images
  */
@@ -27,7 +28,8 @@ for (const file of files) {
     const base = img.clone().resize({ width, withoutEnlargement: true });
     await base.clone().avif({ quality: 50 }).toFile(`${OUT}/${name}-${w}.avif`);
     await base.clone().webp({ quality: 72 }).toFile(`${OUT}/${name}-${w}.webp`);
-    await base.clone().jpeg({ quality: 76, mozjpeg: true }).toFile(`${OUT}/${name}-${w}.jpg`);
+    if (meta.hasAlpha) await base.clone().png({ compressionLevel: 9, palette: true, quality: 90 }).toFile(`${OUT}/${name}-${w}.png`);
+    else await base.clone().jpeg({ quality: 76, mozjpeg: true }).toFile(`${OUT}/${name}-${w}.jpg`);
   }
   // Mini-aperçu flou (placeholder LQIP) encodé en base64 à la volée côté build si besoin
   await img.clone().resize({ width: 24 }).blur(1).webp({ quality: 40 }).toFile(`${OUT}/${name}-lqip.webp`);

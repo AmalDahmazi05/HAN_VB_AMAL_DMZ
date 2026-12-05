@@ -13,6 +13,7 @@ export function ResponsiveImage({
   imgClassName,
   priority,
   maxWidth = 1600,
+  fallback = 'jpg',
 }: {
   name: string;
   alt: string;
@@ -21,6 +22,8 @@ export function ResponsiveImage({
   imgClassName?: string;
   priority?: boolean;
   maxWidth?: 480 | 960 | 1600;
+  /** 'png' pour les images transparentes (tenues détourées). */
+  fallback?: 'jpg' | 'png';
 }) {
   const widths = [480, 960, 1600].filter((w) => w <= maxWidth);
   const set = (ext: string) => widths.map((w) => `/images/${name}-${w}.${ext} ${w}w`).join(', ');
@@ -29,8 +32,8 @@ export function ResponsiveImage({
       <source type="image/avif" srcSet={set('avif')} sizes={sizes} />
       <source type="image/webp" srcSet={set('webp')} sizes={sizes} />
       <img
-        src={`/images/${name}-960.jpg`}
-        srcSet={set('jpg')}
+        src={`/images/${name}-960.${fallback}`}
+        srcSet={set(fallback)}
         sizes={sizes}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
@@ -38,7 +41,7 @@ export function ResponsiveImage({
         // @ts-expect-error attribut HTML valide, pas encore typé par React 18
         fetchpriority={priority ? 'high' : undefined}
         className={cn('h-full w-full object-cover', imgClassName)}
-        style={{ backgroundImage: `url(/images/${name}-lqip.webp)`, backgroundSize: 'cover' }}
+        style={fallback === 'jpg' ? { backgroundImage: `url(/images/${name}-lqip.webp)`, backgroundSize: 'cover' } : undefined}
       />
     </picture>
   );
