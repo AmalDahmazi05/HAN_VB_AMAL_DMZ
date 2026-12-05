@@ -1,0 +1,48 @@
+# Configuration Supabase CLI (développement local + déploiement des fonctions).
+project_id = "hanvb"
+
+[api]
+port = 54321
+schemas = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[storage]
+file_size_limit = "6MiB"
+
+[auth]
+site_url = "env(SITE_URL)"
+additional_redirect_urls = ["http://localhost:5173", "env(SITE_URL)"]
+jwt_expiry = 3600
+enable_signup = true
+minimum_password_length = 8
+password_requirements = "letters_digits"
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+secure_password_change = true
+
+[auth.email.template.confirmation]
+subject = "HANVB – Confirmez votre adresse e-mail · تأكيد البريد الإلكتروني"
+content_path = "./supabase/templates/confirmation.html"
+
+[auth.email.template.recovery]
+subject = "HANVB – Réinitialisation du mot de passe · إعادة تعيين كلمة المرور"
+content_path = "./supabase/templates/recovery.html"
+
+[auth.email.template.email_change]
+subject = "HANVB – Confirmez votre nouvelle adresse · تأكيد البريد الجديد"
+content_path = "./supabase/templates/email_change.html"
+
+# « notify » exige le JWT de l'utilisateur ; « weekly-export » est aussi appelé par pg_cron
+# (en-tête x-cron-secret) : la vérification est faite dans le code de la fonction.
+[functions.notify]
+verify_jwt = true
+
+[functions.weekly-export]
+verify_jwt = false

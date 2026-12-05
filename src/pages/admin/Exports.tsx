@@ -15,6 +15,7 @@ interface ExportRun {
   status: 'running' | 'done' | 'error';
   xlsx_path: string | null;
   zip_path: string | null;
+  zip_parts: string[] | null;
   members_count: number | null;
   files_count: number | null;
   created_at: string;
@@ -76,7 +77,9 @@ export default function Exports() {
               </div>
               <Badge variant={r.status === 'done' ? 'validated' : r.status === 'error' ? 'refused' : 'pending'}>{t(`admin.exports.status.${r.status}`)}</Badge>
               {r.xlsx_path && <Button size="sm" variant="outline" onClick={() => open(r.xlsx_path!)}><FileSpreadsheet /> Excel <Download className="h-3 w-3" /></Button>}
-              {r.zip_path && <Button size="sm" variant="outline" onClick={() => open(r.zip_path!)}><FileArchive /> ZIP <Download className="h-3 w-3" /></Button>}
+              {(r.zip_parts?.length ? r.zip_parts : r.zip_path ? [r.zip_path] : []).map((p, i, all) => (
+                <Button key={p} size="sm" variant="outline" onClick={() => open(p)}><FileArchive /> ZIP{all.length > 1 ? ` ${i + 1}` : ''} <Download className="h-3 w-3" /></Button>
+              ))}
             </li>
           ))}
         </ul>
