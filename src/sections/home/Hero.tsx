@@ -117,6 +117,8 @@ function FloatingLogo() {
   );
 }
 
+const MIN_MEMBERS_SHOWN = 20;
+
 function useStats() {
   return useQuery({
     queryKey: ['public-stats'],
@@ -138,7 +140,9 @@ export function Hero() {
   const contentY = useTransform(scrollY, [0, 600], [0, reduced ? 0 : 120]);
   const contentO = useTransform(scrollY, [0, 500], [1, reduced ? 1 : 0.2]);
 
-  const members = isSet(stats.members) ? (stats.members as number) : live?.members && live.members > 0 ? live.members : null;
+  // Le compteur automatique n'apparaît qu'à partir de MIN_MEMBERS_SHOWN membres validés
+  // (un « 1+ » ou « 3+ » ferait vide en début de saison).
+  const members = isSet(stats.members) ? (stats.members as number) : live?.members && live.members >= MIN_MEMBERS_SHOWN ? live.members : null;
   const counters = [
     { label: t('home.hero.statSince'), node: <Counter from={2000} to={club.foundedYear} duration={2.2} /> },
     members != null && { label: t('home.hero.statMembers'), node: <Counter to={members} suffix="+" /> },
