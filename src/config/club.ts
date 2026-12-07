@@ -96,8 +96,8 @@ export const presentation = {
 export const stats = {
   members: TODO as number | typeof TODO,
   teams: TODO as number | typeof TODO,
-  // 4 catégories : Minimes, Cadets, Juniors, Seniors (Hommes et Dames comptent pour une)
-  categories: 4 as number | typeof TODO,
+  // 5 équipes engagées dans les compétitions officielles de la FRMVB (vitrine de l'accueil)
+  categories: 5 as number | typeof TODO,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
