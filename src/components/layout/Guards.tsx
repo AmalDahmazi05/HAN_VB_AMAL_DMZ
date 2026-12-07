@@ -17,7 +17,7 @@ export function RequireRole({ role, children }: { role: 'admin' | 'staff'; child
   const { user, loading, isAdmin, isStaff } = useAuth();
   const loc = useLocation();
   if (loading) return <PageLoader />;
-  if (!user) return <Navigate to="/connexion" replace state={{ from: loc.pathname }} />;
+  if (!user) return <Navigate to="/connexion" replace state={{ from: loc.pathname + loc.search }} />;
   const ok = role === 'admin' ? isAdmin : isStaff;
   if (!ok) return <Navigate to="/" replace />;
   return <>{children}</>;
