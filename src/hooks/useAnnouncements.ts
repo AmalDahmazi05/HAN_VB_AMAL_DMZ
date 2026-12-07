@@ -8,8 +8,15 @@ export function useMemberAnnouncements() {
   const { user } = useAuth();
   return useQuery({
     queryKey: ['announcements', 'member', user?.id],
-    enabled: !!user && supabaseConfigured,
+    // Visiteur sans compte : annonces publiques seulement (RLS), sans suivi de lecture
+    enabled: supabaseConfigured,
     queryFn: async () => {
+      if (!user) {
+        const { data, error } = await supabase.from('announcements').select('*').is('deleted_at', null).lte('published_at', new Date().toISOString()).order('pinned', { ascending: false }).order('published_at', { ascending: false }).limit(200);
+        if (error) throw error;
+        const items = (data ?? []) as Announcement[];
+        return { items, read: new Set(items.map((x) => x.id)) };
+      }
       const [a, r] = await Promise.all([
         supabase.from('announcements').select('*').is('deleted_at', null).lte('published_at', new Date().toISOString()).order('pinned', { ascending: false }).order('published_at', { ascending: false }).limit(200),
         supabase.from('announcement_reads').select('announcement_id').eq('user_id', user!.id),

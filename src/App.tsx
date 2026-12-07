@@ -103,7 +103,7 @@ export function App() {
                     <Route path="espace" element={<RequireAuth><Profile /></RequireAuth>} />
                     <Route path="espace/dossier/:id" element={<RequireAuth><MemberFile /></RequireAuth>} />
                     <Route path="planning" element={<Navigate to="/espace" replace />} />
-                    <Route path="annonces" element={<RequireAuth><Announcements /></RequireAuth>} />
+                    <Route path="annonces" element={<Announcements />} />
                     <Route path="commander-une-tenue" element={<KitOrders />} />
                     <Route path="espace/tenues" element={<Navigate to="/commander-une-tenue" replace />} />
                     <Route path="admin" element={<RequireRole role="admin"><AdminLayout /></RequireRole>}>

@@ -72,7 +72,12 @@ export function AnnouncementFeed({ manage }: { manage?: boolean }) {
                   tabIndex={0}
                   className={cn('relative h-full overflow-hidden rounded-5xl border bg-card shadow-sm transition hover:shadow-glow', a.important && 'ring-2 ring-red-500/40', isUnread && 'border-accent')}
                 >
-                  {a.image_path && <img src={publicUrl(BUCKETS.announcements, a.image_path)} alt="" loading="lazy" className="h-48 w-full object-cover" />}
+                  {a.image_path && (
+                    // Affiche / photo entière (pas de recadrage) ; clic = taille réelle dans un nouvel onglet
+                    <a href={publicUrl(BUCKETS.announcements, a.image_path)} target="_blank" rel="noopener noreferrer" className="block bg-muted" aria-label={`${title} (${t('common.newTab')})`}>
+                      <img src={publicUrl(BUCKETS.announcements, a.image_path)} alt="" loading="lazy" className="mx-auto max-h-[36rem] w-full object-contain" />
+                    </a>
+                  )}
                   <div className="p-6">
                     <div className="mb-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                       {isUnread && <span className="inline-flex items-center gap-1 rounded-full bg-hn-vivid px-2 py-0.5 font-bold text-hn-ink"><span className="h-1.5 w-1.5 rounded-full bg-hn-ink" />{t('news.unread')}</span>}
