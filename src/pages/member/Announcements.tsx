@@ -5,7 +5,7 @@ import { AnnouncementFeed } from '@/components/AnnouncementFeed';
 export default function Announcements() {
   const { t } = useI18n();
   return (
-    <PageShell eyebrow={t('nav.announcements')} title={t('news.title')} subtitle={t('news.subtitle')}>
+    <PageShell eyebrow={t('nav.announcements')} title={t('news.title')}>
       <AnnouncementFeed />
     </PageShell>
   );

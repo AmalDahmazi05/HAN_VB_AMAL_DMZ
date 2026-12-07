@@ -391,7 +391,6 @@ export const ar: Dictionary = {
   },
   news: {
     title: 'الإعلانات',
-    subtitle: 'جميع أخبار النادي وفئتك.',
     new: 'إعلان جديد',
     edit: 'تعديل الإعلان',
     titleFr: 'العنوان (بالفرنسية)',

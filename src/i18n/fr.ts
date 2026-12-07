@@ -391,7 +391,6 @@ export const fr = {
   },
   news: {
     title: 'Annonces',
-    subtitle: 'Toutes les informations du club et de votre catégorie.',
     new: 'Nouvelle annonce',
     edit: "Modifier l'annonce",
     titleFr: 'Titre (français)',
