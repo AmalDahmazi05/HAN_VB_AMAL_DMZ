@@ -1,5 +1,6 @@
 # Évite la mise en pause des projets Supabase gratuits (inactivité > 7 jours).
-# Secrets du dépôt à définir : SUPABASE_URL et SUPABASE_ANON_KEY (clé publique).
+# Secrets du dépôt à définir : SUPABASE_URL et SUPABASE_ANON_KEY
+# (clé publique : « anon » des Legacy API Keys, ou « Publishable key » sb_publishable_…).
 # Sur un plan payant, ce workflow est inutile mais sans effet négatif.
 name: Supabase keep-alive
 on:
@@ -21,4 +22,4 @@ jobs:
           if [ -z "$SUPABASE_URL" ]; then echo "Secret SUPABASE_URL absent : rien à faire."; exit 0; fi
           curl -fsS -o /dev/null -w "HTTP %{http_code}\n" \
             "$SUPABASE_URL/rest/v1/announcements?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+            -H "apikey: $SUPABASE_ANON_KEY"
