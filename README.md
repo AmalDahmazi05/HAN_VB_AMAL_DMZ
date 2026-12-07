@@ -43,7 +43,6 @@ Le site s'ouvre sur http://localhost:5173.
 | `npm test` | Tests unitaires (âges, catégories, validations, i18n, export CSV) |
 | `npm run test:rls` | Tests des règles de sécurité SQL sur un Postgres local (nécessite `postgresql` installé) |
 | `npm run images` | Régénère les images optimisées (AVIF/WebP/JPG, icônes PWA) depuis `assets-src/` |
-| `npm run pdf` | Régénère le PDF « autorisation parentale + certificat médical » (nécessite Playwright) |
 | `npm run seed:admin` | Crée le premier administrateur (voir §3.4) |
 
 ---
@@ -74,7 +73,7 @@ Après modification : `npm run build` puis redéployez (ou poussez sur Git si le
 ### Remplacer le PDF de la saison
 
 Le bouton « Télécharger l'autorisation parentale et le certificat médical (PDF) » (accueil + étape 2 de l'inscription) pointe vers `documents` dans `club.ts`.
-Pour une nouvelle saison : déposez votre PDF dans `public/documents/` (ou lancez `npm run pdf -- 2027-2028`), puis mettez à jour le chemin dans `club.ts`.
+Pour une nouvelle saison : déposez votre PDF dans `public/documents/`, puis mettez à jour le chemin dans `club.ts`.
 
 ### Images
 
