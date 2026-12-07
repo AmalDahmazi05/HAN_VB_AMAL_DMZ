@@ -167,6 +167,8 @@ export const fr = {
       rights: 'Tous droits réservés.',
       privacy: 'Données personnelles (loi 09-08)',
       madeIn: 'Fait avec passion à Nador',
+      credit: 'Conçue et développée par',
+      creditLink: 'Profil LinkedIn de {name} (nouvel onglet)',
       quickLinks: 'Liens rapides',
       followUs: 'Suivez-nous',
     },

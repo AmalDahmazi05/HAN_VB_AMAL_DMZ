@@ -167,6 +167,8 @@ export const ar: Dictionary = {
       rights: 'جميع الحقوق محفوظة.',
       privacy: 'المعطيات الشخصية (القانون 09-08)',
       madeIn: 'صُنع بشغف في الناظور',
+      credit: 'تصميم وتطوير',
+      creditLink: 'الملف الشخصي لـ {name} على لينكدإن (علامة تبويب جديدة)',
       quickLinks: 'روابط سريعة',
       followUs: 'تابعونا',
     },

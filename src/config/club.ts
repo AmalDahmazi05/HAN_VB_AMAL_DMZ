@@ -50,6 +50,12 @@ export const contact = {
   address: { fr: TODO as string, ar: TODO as string }, // adresse postale du club
 };
 
+/** Créatrice de la plateforme (signature du pied de page). */
+export const credits = {
+  name: { fr: 'Amal DAHMAZI', ar: 'أمل دحمازي' } as Bilingual,
+  linkedin: 'https://www.linkedin.com/in/amal-dahmazi-7217562b1',
+};
+
 export const social = {
   instagram: 'https://www.instagram.com/hilalnador_volleyball/',
   instagramHandle: '@hilalnador_volleyball',
