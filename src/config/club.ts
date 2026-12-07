@@ -138,7 +138,7 @@ export const documents = {
     fileName: 'HANVB-autorisation-certificat-2026-2027.pdf',
     title: {
       fr: 'Autorisation paternelle pour les mineurs + Certificat médical d\'aptitude physique – saison 2026/2027',
-      ar: 'الإذن الأبوي للقاصرين + الشهادة الطبية للأهلية البدنية – موسم 2026/2027',
+      ar: 'ترخيص ولي الأمر للقاصرين + الشهادة الطبية للأهلية البدنية – موسم 2026/2027',
     } as Bilingual,
   },
 };
@@ -240,7 +240,7 @@ export const fallbackAnnouncements = [
     title: { fr: 'Inscriptions ouvertes – saison 2026/2027', ar: 'التسجيلات مفتوحة – موسم 2026/2027' },
     body: {
       fr: "Les inscriptions sont ouvertes pour toutes les catégories. Téléchargez l'autorisation parentale et le certificat médical, puis complétez votre dossier en ligne.",
-      ar: 'التسجيلات مفتوحة لجميع الفئات. حمّلوا الإذن الأبوي والشهادة الطبية، ثم أكملوا ملفكم عبر الإنترنت.',
+      ar: 'التسجيلات مفتوحة لجميع الفئات. حمّلوا ترخيص ولي الأمر والشهادة الطبية، ثم أكملوا ملفكم عبر الإنترنت.',
     },
     date: '2026-09-01',
     important: true,
