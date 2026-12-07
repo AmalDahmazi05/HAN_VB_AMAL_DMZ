@@ -218,8 +218,8 @@ export const defaultGallery: { image: string; alt: Bilingual }[] = [
 // 10. TENUES
 // ─────────────────────────────────────────────────────────────────────────────
 export const kits = [
-  { key: 'women', label: { fr: 'Tenue Femmes', ar: 'لباس السيدات' }, desc: { fr: 'Blanche et verte', ar: 'أبيض وأخضر' }, image: 'kit-tenue-blanche-femmes', tone: 'white' as const },
-  { key: 'men', label: { fr: 'Tenue Hommes', ar: 'لباس الرجال' }, desc: { fr: 'Noire et verte', ar: 'أسود وأخضر' }, image: 'kit-tenue-noire-hommes', tone: 'black' as const },
+  { key: 'women', label: { fr: 'Tenue Femmes', ar: 'قميص السيدات' }, desc: { fr: 'Blanche et verte', ar: 'أبيض وأخضر' }, image: 'kit-tenue-blanche-femmes', tone: 'white' as const },
+  { key: 'men', label: { fr: 'Tenue Hommes', ar: 'قميص الرجال' }, desc: { fr: 'Noire et verte', ar: 'أسود وأخضر' }, image: 'kit-tenue-noire-hommes', tone: 'black' as const },
 ];
 
 /** Commande des tenues (espace membre) : tailles proposées — à adapter selon le fournisseur. */

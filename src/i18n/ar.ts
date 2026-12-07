@@ -68,7 +68,7 @@ export const ar: Dictionary = {
     club: 'النادي',
     categories: 'الفئات',
     gallery: 'معرض الصور',
-    kits: 'الأزياء',
+    kits: 'القمصان',
     announcements: 'الإعلانات',
     locations: 'الأماكن',
     contact: 'اتصل بنا',
@@ -125,7 +125,7 @@ export const ar: Dictionary = {
       counter: '{index} / {total}',
     },
     kits: {
-      eyebrow: 'أزياؤنا',
+      eyebrow: 'قمصاننا',
       title: 'أخضر، أبيض وأسود',
       subtitle: 'ألوان الهلال فوق أرضية الملعب.',
     },
@@ -415,9 +415,9 @@ export const ar: Dictionary = {
     deleteConfirm: 'حذف هذا الإعلان؟',
   },
   kitOrders: {
-    title: 'طلب لباس',
+    title: 'طلب قميص',
     subtitle: 'متاح للجميع دون تسجيل. اختاروا النموذج والمقاس، وسيتصل بكم النادي للتسليم.',
-    nav: 'ألبستي',
+    nav: 'قمصاني',
     player: 'لأي لاعب؟',
     otherPerson: 'شخص آخر',
     buyerType: 'أنتم',
@@ -458,7 +458,7 @@ export const ar: Dictionary = {
       roles: 'الأدوار',
       audit: 'سجل العمليات',
       exports: 'التصدير',
-      kits: 'الألبسة',
+      kits: 'القمصان',
     },
     dashboard: {
       totalMembers: 'الأعضاء المسجلون',
@@ -553,7 +553,7 @@ export const ar: Dictionary = {
       details: 'التفاصيل',
     },
     kits: {
-      intro: 'طلبات الألبسة التي أرسلها الأعضاء. غيّروا الحالة تدريجياً، وسيراها العضو في فضائه.',
+      intro: 'طلبات القمصان التي أرسلها الأعضاء. غيّروا الحالة تدريجياً، وسيراها العضو في فضائه.',
       summary: 'للطلب من المورد',
       summaryHint: 'الطلبات المنتظرة والمؤكدة حسب النموذج والمقاس.',
       empty: 'لا توجد طلبات.',
