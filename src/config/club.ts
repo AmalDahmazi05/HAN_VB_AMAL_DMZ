@@ -137,7 +137,7 @@ export const documents = {
     url: '/documents/autorisation-certificat-2026-2027.pdf',
     fileName: 'HANVB-autorisation-certificat-2026-2027.pdf',
     title: {
-      fr: 'Autorisation paternelle pour les mineurs + Certificat médical d\'aptitude physique – saison 2026/2027',
+      fr: 'Autorisation parentale pour les mineurs + Certificat médical d\'aptitude physique – saison 2026/2027',
       ar: 'ترخيص ولي الأمر للقاصرين + الشهادة الطبية للأهلية البدنية – موسم 2026/2027',
     } as Bilingual,
   },
