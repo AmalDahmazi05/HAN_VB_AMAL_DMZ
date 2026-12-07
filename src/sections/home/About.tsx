@@ -23,7 +23,7 @@ export function About() {
             <span aria-hidden className="absolute -end-4 -top-10 font-display text-[11rem] leading-none text-accent/10" style={{ fontFamily: '"Big Shoulders Display", sans-serif' }}>
               {club.foundedYear}
             </span>
-            <p className="relative text-xl font-medium leading-relaxed md:text-2xl md:leading-relaxed">{pick(presentation.text)}</p>
+            <p className="relative text-lg font-medium leading-relaxed md:text-xl md:leading-relaxed">{pick(presentation.text)}</p>
             <div className="relative mt-8">
               <h3 className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">{t('home.about.values')}</h3>
               <ul className="flex flex-wrap gap-2">
