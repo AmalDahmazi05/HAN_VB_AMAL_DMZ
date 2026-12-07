@@ -68,8 +68,8 @@ export function Header() {
             <span className="font-display text-2xl tracking-wide" style={{ fontFamily: '"Big Shoulders Display", sans-serif', fontWeight: 900 }}>
               HANVB
             </span>
-            <span className={cn('hidden text-[10px] font-semibold uppercase tracking-[0.2em] sm:block', transparent ? 'text-white/70' : 'text-muted-foreground')}>
-              {pick({ fr: 'Hilal Nador Volley', ar: 'الهلال الناظوري' })}
+            <span className={cn('hidden text-[10px] font-semibold uppercase tracking-[0.2em] rtl:text-[11px] rtl:tracking-normal sm:block', transparent ? 'text-white/70' : 'text-muted-foreground')}>
+              {pick({ fr: 'Hilal Nador Volley', ar: 'الهلال الرياضي الناظوري للكرة الطائرة' })}
             </span>
           </span>
         </Link>

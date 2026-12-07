@@ -26,12 +26,12 @@ export type Sex = 'M' | 'F';
 // 1. IDENTITÉ
 // ─────────────────────────────────────────────────────────────────────────────
 export const club = {
-  name: { fr: 'Hilal Athlétique Nador Volley-ball', ar: 'الهلال الرياضي الناظوري – كرة الطائرة' } as Bilingual,
+  name: { fr: 'Hilal Athlétique Nador Volley-ball', ar: 'الهلال الرياضي الناظوري للكرة الطائرة' } as Bilingual,
   shortName: 'HANVB',
   foundedYear: 2022, // Création de la section volley-ball
   city: { fr: 'Nador', ar: 'الناظور' } as Bilingual,
   slogan: { fr: 'Le volley-ball, notre passion', ar: 'الكرة الطائرة، شغفنا' } as Bilingual,
-  heroTitle: { fr: 'HANVB – Le volley-ball, notre passion', ar: 'نادي الهلال الناظوري للكرة الطائرة' } as Bilingual,
+  heroTitle: { fr: 'HANVB – Le volley-ball, notre passion', ar: 'الهلال الرياضي الناظوري للكرة الطائرة' } as Bilingual,
   /** Phrases qui défilent dans le bandeau (marquee). */
   marquee: {
     fr: ['Le volley-ball, notre passion', 'Nador', 'Depuis 2022', 'Esprit d\'équipe', 'Filles & garçons', 'Salle & beach-volley'],

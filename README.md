@@ -1,6 +1,6 @@
 # HANVB – Hilal Athlétique Nador Volley-ball
 
-Plateforme web officielle du club **HANVB** (الهلال الرياضي الناظوري – كرة الطائرة), section volley-ball créée en **2022** à Nador.
+Plateforme web officielle du club **HANVB** (الهلال الرياضي الناظوري للكرة الطائرة), section volley-ball créée en **2022** à Nador.
 
 Site vitrine bilingue (français / arabe, RTL), inscriptions en ligne avec pièces justificatives, espace membre, planning et présences, annonces, et espace d'administration avec exports et sauvegardes.
 
