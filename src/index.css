@@ -79,7 +79,7 @@
   /* Grands titres arabes : interlignage suffisant pour les points et les hampes (ي، ج، ل…) */
   [dir='rtl'] .font-display, [dir='rtl'] .section-title { line-height: 1.35; }
   /* Titre principal arabe : un peu plus petit (lettres plus larges) pour tenir sur 2 lignes */
-  [dir='rtl'] #hero-title { font-size: clamp(2.1rem, 5.6vw, 5rem); line-height: 1.3; }
+  [dir='rtl'] #hero-title { font-size: clamp(1.7rem, 5.6vw, 5rem); line-height: 1.3; }
 
   /* Masque de révélation mot à mot : marge interne pour ne jamais couper
      les accents (É, Â…) ni les points arabes sous la ligne, compensée par une

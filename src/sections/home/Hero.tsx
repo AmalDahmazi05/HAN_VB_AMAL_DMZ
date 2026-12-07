@@ -175,7 +175,7 @@ export function Hero() {
         <FloatingLogo />
 
         <div className="relative mt-6 isolate">
-        <VolleyNet className="absolute left-1/2 top-[8%] -z-10 h-[84%] w-[100vw] -translate-x-1/2" />
+        <VolleyNet className="absolute left-1/2 top-[8%] -z-10 h-[84%] w-[100vw] -translate-x-1/2 rtl:max-sm:top-[-10%] rtl:max-sm:h-[120%]" />
         <h1 id="hero-title" className="max-w-5xl drop-shadow-[0_4px_18px_rgba(0,0,0,.65)] font-display text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.92]" aria-label={title}>
           {words.map((w, i) => (
             <span key={i} className="word-mask" aria-hidden>
