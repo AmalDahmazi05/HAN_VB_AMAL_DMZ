@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/lib/supabase';
 import { errorKey } from '@/lib/errors';
 import { isValidMoroccanPhone, normalizeMoroccanPhone } from '@/lib/utils';
+import { WhatsAppIcon } from '@/components/brand/SocialIcons';
 import { Crescent } from '@/components/brand/Crescent';
 
 const schema = z.object({
@@ -67,6 +68,9 @@ export function Contact() {
               )}
               {isSet(contact.phone) && (
                 <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><Phone className="h-5 w-5 text-primary dark:text-accent" /></span><a className="link-underline font-semibold" dir="ltr" href={`tel:${normalizeMoroccanPhone(contact.phone)}`}>{contact.phone}</a></li>
+              )}
+              {isSet(contact.whatsapp) && (
+                <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-[#25D366] text-white"><WhatsAppIcon className="h-5 w-5" /></span><a className="link-underline font-semibold" href={`https://wa.me/${normalizeMoroccanPhone(contact.whatsapp).replace('+', '')}`} target="_blank" rel="noopener noreferrer" aria-label={`${t('common.whatsapp')} (${t('common.newTab')})`}>{t('common.whatsapp')} <span dir="ltr" className="font-normal text-muted-foreground">{contact.whatsapp}</span></a></li>
               )}
               <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><MapPin className="h-5 w-5 text-primary dark:text-accent" /></span><span className="font-semibold">{isSet(contact.address.fr) ? pick(contact.address) : pick(club.city)}</span></li>
             </ul>

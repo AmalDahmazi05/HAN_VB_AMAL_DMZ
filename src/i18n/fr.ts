@@ -50,6 +50,7 @@ export const fr = {
     age: '{count} ans',
     years: 'ans',
     newTab: "s'ouvre dans un nouvel onglet",
+    whatsapp: 'Écrire sur WhatsApp',
     seeAll: 'Tout voir',
     actions: 'Actions',
     date: 'Date',

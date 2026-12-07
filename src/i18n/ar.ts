@@ -50,6 +50,7 @@ export const ar: Dictionary = {
     age: '{count} سنة',
     years: 'سنة',
     newTab: 'يفتح في علامة تبويب جديدة',
+    whatsapp: 'راسلونا عبر واتساب',
     seeAll: 'عرض الكل',
     actions: 'إجراءات',
     date: 'التاريخ',

@@ -4,7 +4,7 @@ import { normalizeMoroccanPhone } from '@/lib/utils';
 import { useI18n } from '@/i18n';
 import { club, contact, credits, isSet, social } from '@/config/club';
 import { LogoImage } from '@/components/brand/ResponsiveImage';
-import { FacebookIcon, InstagramIcon } from '@/components/brand/SocialIcons';
+import { FacebookIcon, InstagramIcon, WhatsAppIcon } from '@/components/brand/SocialIcons';
 import { Crescent } from '@/components/brand/Crescent';
 import { SectionDivider } from '@/components/brand/SectionDivider';
 
@@ -50,6 +50,11 @@ export function Footer() {
               <a href={social.facebook} target="_blank" rel="noopener noreferrer" aria-label={`Facebook (${t('common.newTab')})`} className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 transition hover:-translate-y-1 hover:bg-hn-vivid hover:text-hn-ink">
                 <FacebookIcon className="h-6 w-6" />
               </a>
+              {isSet(contact.whatsapp) && (
+                <a href={`https://wa.me/${normalizeMoroccanPhone(contact.whatsapp).replace('+', '')}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp (${t('common.newTab')})`} className="grid h-12 w-12 place-items-center rounded-2xl bg-white/10 transition hover:-translate-y-1 hover:bg-[#25D366] hover:text-white">
+                  <WhatsAppIcon className="h-6 w-6" />
+                </a>
+              )}
             </div>
             <ul className="mt-5 space-y-2 text-sm text-white/75">
               {isSet(contact.email) && (

@@ -46,7 +46,7 @@ export const club = {
 export const contact = {
   email: 'hilalnador.volleyball@gmail.com' as string,
   phone: '06 58 80 82 51' as string,
-  whatsapp: TODO as string, // optionnel, même format que phone
+  whatsapp: '06 58 80 82 51' as string, // même format que phone
   address: { fr: TODO as string, ar: TODO as string }, // adresse postale du club
 };
 
