@@ -35,6 +35,8 @@ export interface Member {
   address: string | null;
   city: string | null;
   has_cin: boolean;
+  /** Nouvelle inscription ou réinscription d'un ancien joueur. */
+  registration_type: RegistrationType;
   guardian_name: string | null;
   guardian_relation: string | null;
   guardian_phone: string | null;
@@ -164,8 +166,12 @@ export interface AttendanceStat {
 /** Pièces d'un dossier, dans l'ordre d'affichage. */
 export const DOC_ORDER: DocType[] = ['photo', 'cin_front', 'cin_back', 'birth_certificate', 'parental_authorization', 'medical_certificate'];
 
-/** Pièces exigées pour un dossier (règles identiques au contrôle serveur). */
-export function requiredDocs(m: { has_cin: boolean; minor: boolean }): DocType[] {
+export type RegistrationType = 'new' | 'renewal';
+
+/** Pièces exigées pour un dossier (règles identiques au contrôle serveur).
+ *  Réinscription d'un ancien joueur : certificat médical uniquement. */
+export function requiredDocs(m: { has_cin: boolean; minor: boolean; registration_type?: RegistrationType }): DocType[] {
+  if (m.registration_type === 'renewal') return ['medical_certificate'];
   const list: DocType[] = ['photo'];
   if (m.has_cin) list.push('cin_front', 'cin_back');
   else list.push('birth_certificate');

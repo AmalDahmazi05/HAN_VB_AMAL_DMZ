@@ -13,7 +13,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertTriangle, ArrowLeft, ArrowRight, Baby, Check, CheckCircle2, PartyPopper, Pencil, Save, Send, User } from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Baby, Check, CheckCircle2, PartyPopper, Pencil, RefreshCw, Save, Send, Sparkles, User } from 'lucide-react';
 import { useI18n, type TKey } from '@/i18n';
 import { positions, season, uploadRules, type Sex } from '@/config/club';
 import { useAuth } from '@/hooks/useAuth';
@@ -23,7 +23,7 @@ import { ageAt, categoriesForSex, categoryLabel, isMinor, suggestCategory } from
 import { memberInfoSchema, type MemberInfo } from '@/lib/validation';
 import { fetchActiveDocuments } from '@/lib/documents';
 import { normalizeMoroccanPhone, cn } from '@/lib/utils';
-import { requiredDocs, type Member, type MemberDocument } from '@/types/db';
+import { requiredDocs, type Member, type MemberDocument, type RegistrationType } from '@/types/db';
 import { PageShell } from '@/components/layout/PageShell';
 import { PageLoader } from '@/components/layout/PageLoader';
 import { Field } from '@/components/ui/field';
@@ -112,6 +112,7 @@ export default function Register() {
     window.scrollTo({ top: 0 });
   };
   const [forWhom, setForWhom] = useState<'me' | 'child'>('me');
+  const [regType, setRegType] = useState<RegistrationType>('new');
   const [saving, setSaving] = useState(false);
   const [submitted, setSubmitted] = useState<string | null>(null);
 
@@ -132,7 +133,10 @@ export default function Register() {
   const { register, control, setValue, formState: { errors }, reset, getValues, trigger } = form;
 
   useEffect(() => {
-    if (member) reset(fromRow(member));
+    if (member) {
+      reset(fromRow(member));
+      setRegType(member.registration_type ?? 'new');
+    }
   }, [member, reset]);
 
   const [sex, birth, category] = useWatch({ control, name: ['sex', 'birth_date', 'category'] });
@@ -169,7 +173,7 @@ export default function Register() {
     }
     setSaving(true);
     try {
-      const row = toRow(getValues());
+      const row = { ...toRow(getValues()), registration_type: regType };
       if (member) {
         const { error } = await supabase.from('members').update(row).eq('id', member.id);
         if (error) throw error;
@@ -204,7 +208,8 @@ export default function Register() {
   const docs = docsQ.data ?? [];
   const docMap = Object.fromEntries(docs.map((d) => [d.doc_type, d])) as Partial<Record<MemberDocument['doc_type'], MemberDocument>>;
   const hasCin = member?.has_cin ?? true;
-  const needed = requiredDocs({ has_cin: hasCin, minor });
+  const renewal = member?.registration_type === 'renewal';
+  const needed = requiredDocs({ has_cin: hasCin, minor, registration_type: member?.registration_type });
   const missing = needed.filter((d) => !docMap[d]);
 
   const setHasCin = async (v: boolean) => {
@@ -248,6 +253,21 @@ export default function Register() {
           {/* ═══ ÉTAPE 1 ═══ */}
           {step === 1 && (
             <motion.form key="s1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} noValidate onSubmit={(e) => { e.preventDefault(); nextFromInfo(); }} className="space-y-10">
+              <fieldset>
+                <legend className="mb-3 text-lg font-bold">{t('register.regType')}</legend>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {([['new', Sparkles], ['renewal', RefreshCw]] as const).map(([k, Icon]) => (
+                    <label key={k} className={cn('flex cursor-pointer items-start gap-3 rounded-3xl border-2 p-4 transition', regType === k ? 'border-accent bg-accent/10' : 'border-border hover:border-accent/50')}>
+                      <input type="radio" name="registration_type" value={k} checked={regType === k} onChange={() => setRegType(k)} className="sr-only" />
+                      <Icon className="mt-0.5 h-6 w-6 shrink-0 text-accent" aria-hidden />
+                      <span>
+                        <span className="block font-semibold">{t(`register.regTypes.${k}`)}</span>
+                        <span className="block text-sm text-muted-foreground">{t(`register.regTypeHints.${k}`)}</span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
               {!member && (
                 <fieldset>
                   <legend className="mb-3 text-lg font-bold">{t('register.whoFor')}</legend>
@@ -378,10 +398,17 @@ export default function Register() {
                 <DownloadFormsButton variant="default" className="w-full sm:w-auto" />
               </div>
 
-              <label className="flex cursor-pointer items-start gap-3 rounded-3xl border-2 border-dashed p-4">
-                <Checkbox checked={!hasCin} onCheckedChange={(c) => setHasCin(!c)} className="mt-0.5" />
-                <span className="font-medium">{t('register.noCin')}</span>
-              </label>
+              {renewal ? (
+                <p role="note" className="flex items-start gap-3 rounded-3xl border-2 border-dashed border-accent/50 p-4 font-medium">
+                  <RefreshCw className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                  {t('register.renewalDocsNote')}
+                </p>
+              ) : (
+                <label className="flex cursor-pointer items-start gap-3 rounded-3xl border-2 border-dashed p-4">
+                  <Checkbox checked={!hasCin} onCheckedChange={(c) => setHasCin(!c)} className="mt-0.5" />
+                  <span className="font-medium">{t('register.noCin')}</span>
+                </label>
+              )}
 
               <div className="grid gap-4 md:grid-cols-2">
                 {needed.map((d) => (
@@ -459,6 +486,7 @@ function Recap({
   const pos = positions.find((p) => p.code === m.position);
 
   const rows: [string, string | null | undefined][] = [
+    [t('register.regType'), t(`register.regTypes.${m.registration_type ?? 'new'}`)],
     [t('register.lastName'), m.last_name],
     [t('register.firstName'), m.first_name],
     [t('sex.label'), m.sex ? t(`sex.${m.sex}`) : null],

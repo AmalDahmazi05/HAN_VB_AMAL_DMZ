@@ -49,7 +49,7 @@ async function run(kind: 'weekly' | 'manual') {
     const wb = new ExcelJS.Workbook();
     const ws = wb.addWorksheet('Membres', { views: [{ state: 'frozen', ySplit: 1 }] });
     const cols: [string, string][] = [
-      ['member_code', 'N° membre'], ['last_name', 'Nom'], ['first_name', 'Prénom'], ['sex', 'Sexe'], ['birth_date', 'Date de naissance'],
+      ['member_code', 'N° membre'], ['registration_type', 'Type'], ['last_name', 'Nom'], ['first_name', 'Prénom'], ['sex', 'Sexe'], ['birth_date', 'Date de naissance'],
       ['category', 'Catégorie'], ['height_cm', 'Taille'], ['position', 'Poste'], ['email', 'E-mail'], ['phone', 'Téléphone'], ['address', 'Adresse'],
       ['city', 'Ville'], ['has_cin', 'CIN'], ['guardian_name', 'Tuteur'], ['guardian_relation', 'Lien'], ['guardian_phone', 'Tél. tuteur'],
       ['guardian_cin', 'CIN tuteur'], ['status', 'Statut'], ['status_reason', 'Motif'], ['submitted_at', 'Envoyé le'], ['validated_at', 'Validé le'],
@@ -58,7 +58,7 @@ async function run(kind: 'weekly' | 'manual') {
     ws.columns = cols.map(([key, header]) => ({ key, header, width: Math.max(12, header.length + 4) }));
     ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
     ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF14573A' } };
-    members.forEach((m) => ws.addRow(Object.fromEntries(cols.map(([k]) => [k, k === 'has_cin' ? (m[k] ? 'Oui' : 'Non') : m[k]]))));
+    members.forEach((m) => ws.addRow(Object.fromEntries(cols.map(([k]) => [k, k === 'has_cin' ? (m[k] ? 'Oui' : 'Non') : k === 'registration_type' ? (m[k] === 'renewal' ? 'Réinscription' : 'Nouvelle inscription') : m[k]]))));
     const xlsx = new Uint8Array(await wb.xlsx.writeBuffer());
     const xlsxPath = `${folder}/HANVB-membres-${stamp}.xlsx`;
     {

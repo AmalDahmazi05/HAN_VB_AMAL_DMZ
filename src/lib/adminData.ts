@@ -29,12 +29,12 @@ export function membersSheet(members: Member[], d: Dictionary, locale: Locale): 
   return {
     name: d.admin.nav.members,
     headers: [
-      d.admin.members.columns.code, r.lastName, r.firstName, d.sex.label, r.birthDate, d.admin.members.columns.age, r.category, r.height, r.position,
+      d.admin.members.columns.code, r.regType, r.lastName, r.firstName, d.sex.label, r.birthDate, d.admin.members.columns.age, r.category, r.height, r.position,
       r.email, r.phone, r.address, r.city, r.guardianName, r.guardianRelation, r.guardianPhone, r.guardianCin, 'CIN', d.admin.members.columns.status,
       d.common.reason, d.admin.detail.submittedAt, d.admin.detail.validatedAt, 'Saison',
     ],
     rows: members.map((m) => [
-      m.member_code, m.last_name, m.first_name, m.sex ? d.sex[m.sex] : null, m.birth_date ? new Date(m.birth_date + 'T00:00:00') : null,
+      m.member_code, r.regTypes[m.registration_type ?? 'new'], m.last_name, m.first_name, m.sex ? d.sex[m.sex] : null, m.birth_date ? new Date(m.birth_date + 'T00:00:00') : null,
       m.birth_date ? ageAt(m.birth_date) : null, categoryLabel(m.category, locale, m.sex), m.height_cm,
       positions.find((p) => p.code === m.position)?.label[locale] ?? m.position, m.email, m.phone, m.address, m.city, m.guardian_name,
       m.guardian_relation ? (d.register.relations as Record<string, string>)[m.guardian_relation] ?? m.guardian_relation : null,

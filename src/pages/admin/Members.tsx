@@ -182,7 +182,10 @@ export default function Members() {
                   <td className="px-4 py-2.5">
                     <Link to={`/admin/membres/${m.id}`} className="flex items-center gap-3 font-semibold hover:text-primary dark:hover:text-accent">
                       <MemberAvatar memberId={m.id} className="h-8 w-8" />
-                      {m.last_name} {m.first_name}
+                      <span>
+                        {m.last_name} {m.first_name}
+                        {m.registration_type === 'renewal' && <span className="ms-2 rounded-full bg-secondary px-2 py-0.5 text-[11px] font-semibold text-secondary-foreground">{t('register.regTypes.renewal')}</span>}
+                      </span>
                     </Link>
                   </td>
                   <td className="px-4 py-2.5">{categoryLabel(m.category, locale, m.sex)}</td>
@@ -220,6 +223,7 @@ function MemberTile({ m }: { m: Member }) {
         <MemberAvatar memberId={m.id} className="h-16 w-16 rounded-2xl" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-bold">{m.last_name} {m.first_name}</p>
+          {m.registration_type === 'renewal' && <p className="text-xs font-semibold text-accent">{t('register.regTypes.renewal')}</p>}
           <p className="text-xs text-muted-foreground"><span dir="ltr">{m.member_code}</span></p>
           <p className="mt-1 text-sm">{categoryLabel(m.category, locale, m.sex)}{m.birth_date ? ` · ${t('common.age', { count: ageAt(m.birth_date) })}` : ''}</p>
           <StatusBadge status={m.status} className="mt-2" />

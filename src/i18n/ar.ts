@@ -248,6 +248,16 @@ export const ar: Dictionary = {
     subtitle: 'موسم {season} · 3 مراحل · حوالي 5 دقائق',
     steps: ['المعلومات', 'الوثائق', 'الملخص'],
     stepOf: 'المرحلة {current} من {total}',
+    regType: 'نوع التسجيل',
+    regTypes: {
+      new: 'تسجيل جديد',
+      renewal: 'إعادة التسجيل',
+    },
+    regTypeHints: {
+      new: 'أول تسجيل في النادي',
+      renewal: 'لاعب سابق في النادي: تُطلب الشهادة الطبية فقط',
+    },
+    renewalDocsNote: 'إعادة التسجيل: تُطلب فقط الشهادة الطبية للموسم الجديد.',
     whoFor: 'لمن هذا التسجيل؟',
     forMe: 'لي شخصياً',
     forChild: 'لابني / لابنتي',

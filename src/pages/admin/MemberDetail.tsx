@@ -65,7 +65,7 @@ export default function MemberDetail() {
   const m = member.data;
   const docMap = new Map((docs.data ?? []).map((d) => [d.doc_type, d]));
   const minor = m?.birth_date ? isMinor(m.birth_date) : false;
-  const required = m ? requiredDocs({ has_cin: m.has_cin, minor }) : [];
+  const required = m ? requiredDocs({ has_cin: m.has_cin, minor, registration_type: m.registration_type }) : [];
   const shown = DOC_ORDER.filter((d) => required.includes(d) || docMap.has(d));
 
   useEffect(() => {
@@ -101,6 +101,7 @@ export default function MemberDetail() {
   }
 
   const info: [string, React.ReactNode][] = [
+    [t('register.regType'), t(`register.regTypes.${m.registration_type ?? 'new'}`)],
     [t('register.birthDate'), m.birth_date ? `${fmtDate(m.birth_date)} · ${t('common.age', { count: ageAt(m.birth_date) })}` : null],
     [t('sex.label'), m.sex ? t(`sex.${m.sex}`) : null],
     [t('register.category'), categoryLabel(m.category, locale, m.sex)],

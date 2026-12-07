@@ -248,6 +248,16 @@ export const fr = {
     subtitle: 'Saison {season} · 3 étapes · environ 5 minutes',
     steps: ['Informations', 'Documents', 'Récapitulatif'],
     stepOf: 'Étape {current} sur {total}',
+    regType: "Type d'inscription",
+    regTypes: {
+      new: 'Nouvelle inscription',
+      renewal: 'Réinscription',
+    },
+    regTypeHints: {
+      new: 'Première inscription au club',
+      renewal: 'Ancien joueur du club : seul le certificat médical est demandé',
+    },
+    renewalDocsNote: 'Réinscription : seul le certificat médical de la nouvelle saison est demandé.',
     whoFor: 'Pour qui est cette inscription ?',
     forMe: 'Pour moi',
     forChild: 'Pour mon enfant',

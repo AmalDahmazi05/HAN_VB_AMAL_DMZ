@@ -17,7 +17,7 @@ if [ "$(id -u)" = "0" ]; then
   id postgres >/dev/null 2>&1 || useradd -r postgres
   chown -R postgres "$TMP"; RUNAS="runuser -u postgres --"
 fi
-$RUNAS "$PGBIN/initdb" -D "$TMP/data" -U postgres -A trust >/dev/null
+$RUNAS "$PGBIN/initdb" -D "$TMP/data" -U postgres -A trust -E UTF8 --locale=C.UTF-8 >/dev/null
 $RUNAS "$PGBIN/pg_ctl" -D "$TMP/data" -o "-p $PORT -k $TMP -c listen_addresses=''" -l "$TMP/log" start >/dev/null
 PSQL=(psql -h "$TMP" -p "$PORT" -U postgres -d postgres -v ON_ERROR_STOP=1 -q)
 

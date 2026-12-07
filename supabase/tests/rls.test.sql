@@ -226,3 +226,26 @@ select pg_temp.fails($$update public.kit_orders set status = 'cancelled' where m
 update public.kit_orders set status = 'cancelled' where buyer_name = 'Sans dossier';
 select pg_temp.ok((select status from public.kit_orders where buyer_name = 'Sans dossier') = 'cancelled', 'tenue : le titulaire annule sa commande en attente');
 reset role;
+
+-- ═══ RÉINSCRIPTION (ancien joueur : certificat médical seul) ═════════════════
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000d', false);
+set role authenticated;
+insert into public.members (first_name, last_name, sex, birth_date, category, height_cm, email, phone, address, city, registration_type, guardian_name, guardian_relation, guardian_phone, guardian_cin)
+values ('Ancien', 'Joueur', 'M', current_date - interval '15 years', 'cadet', 175, 'a@club.test', '+212612345678', '2 rue', 'Nador', 'renewal',
+        'Parent Ancien', 'father', '+212612345678', 'S654321'),
+       ('Nouveau', 'Joueur', 'M', current_date - interval '25 years', 'senior_m', 180, 'n@club.test', '+212612345678', '3 rue', 'Nador', 'new',
+        null, null, null, null);
+select set_config('test.renew', (select id::text from public.members where first_name = 'Ancien'), false);
+select set_config('test.new', (select id::text from public.members where first_name = 'Nouveau'), false);
+select pg_temp.fails(format($$update public.members set consent_rules = true, consent_data = true, status = 'pending' where id = %L$$, current_setting('test.renew')),
+  'réinscription : envoi refusé sans certificat médical');
+insert into public.member_documents (member_id, doc_type, storage_path, mime_type, size_bytes)
+select id, 'medical_certificate', '00000000-0000-0000-0000-00000000000d/' || id || '/medical_certificate-1.jpg', 'image/jpeg', 1000
+from public.members where first_name in ('Ancien', 'Nouveau');
+select pg_temp.ok(public.member_missing_requirements(current_setting('test.renew')::uuid) = '{}', 'réinscription : seul le certificat médical est exigé');
+select pg_temp.ok('doc:photo' = any (public.member_missing_requirements(current_setting('test.new')::uuid)), 'nouvelle inscription : toutes les pièces restent exigées');
+select pg_temp.fails(format($$update public.members set consent_rules = true, consent_data = true, status = 'pending' where id = %L$$, current_setting('test.new')),
+  'nouvelle inscription : envoi refusé avec le seul certificat médical');
+update public.members set consent_rules = true, consent_data = true, status = 'pending' where id = current_setting('test.renew')::uuid;
+select pg_temp.ok((select status from public.members where id = current_setting('test.renew')::uuid) = 'pending', 'réinscription : dossier envoyé avec le certificat médical');
+reset role;

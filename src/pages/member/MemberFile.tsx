@@ -62,7 +62,7 @@ export default function MemberFile() {
   const minor = m.birth_date ? isMinor(m.birth_date) : false;
   const docs = docsQ.data ?? [];
   const docMap = Object.fromEntries(docs.map((d) => [d.doc_type, d])) as Partial<Record<MemberDocument['doc_type'], MemberDocument>>;
-  const needed = requiredDocs({ has_cin: m.has_cin, minor });
+  const needed = requiredDocs({ has_cin: m.has_cin, minor, registration_type: m.registration_type });
   const shownDocs = DOC_ORDER.filter((d) => needed.includes(d) || docMap[d]);
   const err = (k?: string) => (k ? t(k as TKey) : undefined);
 
