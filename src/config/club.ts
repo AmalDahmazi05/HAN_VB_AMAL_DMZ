@@ -69,7 +69,7 @@ export const social = {
 export const presentation = {
   text: {
     fr: "Le HANVB, c'est bien plus qu'un club : c'est une famille née à Nador en 2022, unie par une même passion du volley-ball. Sur nos terrains, des minimes jusqu'aux seniors, filles et garçons apprennent à se battre pour chaque ballon, à se relever après chaque point perdu et à célébrer ensemble chaque victoire. Encadrés par des entraîneurs qualifiés, nos joueurs défendent les couleurs vert et blanc dans les championnats régionaux et nationaux, et nos cadettes ont déjà soulevé le trophée de la Ligue de l'Oriental 2026. Jeune, ambitieux et plein d'énergie, le Hilal Athlétique Nador n'en est qu'au début de son histoire. Et cette histoire, nous l'écrivons avec vous !",
-    ar: 'الهلال الناظوري ليس مجرد نادٍ، بل عائلة رأت النور بالناظور سنة 2022 ويجمعها حب الكرة الطائرة. في ملاعبنا، من فئة الصغار إلى الكبار، يتعلم أبناؤنا وبناتنا التنافس على كل كرة، والعودة بقوة بعد كل نقطة، وتقاسم فرحة كل فوز. وتحت إشراف مدربين مؤهلين، يحمل لاعبونا اللونين الأخضر والأبيض في البطولات الجهوية والوطنية، وقد توّجت فتياتنا بلقب عصبة الشرق لموسم 2026. نادٍ فتيّ وطموح ومفعم بالحيوية، وما زال في بداية مشواره… مشوار نصنعه معكم!',
+    ar: 'بدأت الحكاية بالناظور سنة 2022 بحلم بسيط: أن نمنح الكرة الطائرة المكانة التي تستحقها في مدينتنا. وبعد مواسم قليلة، أصبح الهلال الرياضي الناظوري للكرة الطائرة يضم خمسة فرق مشاركة في منافسات الجامعة الملكية المغربية، وعشرات الفتيات والفتيان يتدربون كل أسبوع بنفس العزيمة على التطور، وأول لقب في الرصيد: فتياتنا بطلات عصبة الشرق 2026! من فئة الصغار إلى الكبار، وبإشراف مدربين مؤهلين، نتعلم القتال على كل كرة، والنهوض بعد كل نقطة، وتقاسم فرحة كل فوز. نادٍ شاب وطموح، وما زالت قصته في بدايتها… قصة نكتبها معكم!',
   } as Bilingual,
   values: [
     { fr: 'Passion', ar: 'الشغف' },
