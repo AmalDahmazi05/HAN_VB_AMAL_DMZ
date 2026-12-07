@@ -80,16 +80,17 @@ function Stepper({ step }: { step: number }) {
     <nav aria-label={t('register.stepOf', { current: step, total: 3 })} className="mb-8">
       <p className="mb-3 text-sm font-semibold text-muted-foreground">{t('register.stepOf', { current: step, total: 3 })}</p>
       <Progress value={(step / 3) * 100} aria-label={t('register.stepOf', { current: step, total: 3 })} />
-      <ol className="mt-4 grid grid-cols-3 gap-2">
+      <ol className="mt-4 flex items-center gap-2 sm:grid sm:grid-cols-3">
         {steps.map((s, i) => {
           const n = i + 1;
           const state = n < step ? 'done' : n === step ? 'current' : 'todo';
           return (
-            <li key={s} aria-current={state === 'current' ? 'step' : undefined} className="flex items-center gap-2">
+            <li key={s} aria-current={state === 'current' ? 'step' : undefined} className={cn('flex min-w-0 items-center gap-2', state === 'current' && 'flex-1')}>
               <span className={cn('grid h-9 w-9 shrink-0 place-items-center rounded-full font-display text-lg transition', state === 'done' && 'bg-accent text-white', state === 'current' && 'bg-primary text-primary-foreground ring-4 ring-accent/30', state === 'todo' && 'bg-muted text-muted-foreground')}>
                 {state === 'done' ? <Check className="h-4 w-4" /> : n}
               </span>
-              <span className={cn('text-sm font-semibold', state === 'todo' && 'text-muted-foreground')}>{s}</span>
+              {/* Sur mobile, seul le nom de l'étape en cours est affiché (les autres ne tiennent pas) */}
+              <span className={cn('truncate text-sm font-semibold', state === 'todo' && 'text-muted-foreground', state !== 'current' && 'max-sm:sr-only')}>{s}</span>
             </li>
           );
         })}
