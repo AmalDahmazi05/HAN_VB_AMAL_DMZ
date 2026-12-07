@@ -68,8 +68,8 @@ export const social = {
 // ─────────────────────────────────────────────────────────────────────────────
 export const presentation = {
   text: {
-    fr: "Née à Nador en 2022, la section volley-ball du Hilal Athlétique est un club jeune, dynamique et ambitieux. Des plus petits du mini-volley jusqu'aux seniors, filles et garçons s'entraînent ensemble avec une même exigence : progresser, se dépasser et porter haut les couleurs vert et blanc de notre ville, en salle comme sur le sable.",
-    ar: 'تأسس فرع الكرة الطائرة للهلال الرياضي الناظوري سنة 2022، وهو نادٍ شاب وطموح ومفعم بالحيوية. من صغار الكرة الطائرة المصغرة إلى الكبار، يتدرب الفتيات والفتيان معاً بنفس الطموح: التقدم وتجاوز الذات ورفع ألوان مدينتنا الخضراء والبيضاء عالياً، في القاعة كما على الرمال.',
+    fr: "Née à Nador en 2022, la section volley-ball du Hilal Athlétique est un club jeune, dynamique et ambitieux. Des minimes jusqu'aux seniors, filles et garçons s'entraînent ensemble avec une même exigence : progresser, se dépasser et porter haut les couleurs vert et blanc de notre ville, en salle comme sur le sable.",
+    ar: 'تأسس فرع الكرة الطائرة للهلال الرياضي الناظوري سنة 2022، وهو نادٍ شاب وطموح ومفعم بالحيوية. من الصغار إلى الكبار، يتدرب الفتيات والفتيان معاً بنفس الطموح: التقدم وتجاوز الذات ورفع ألوان مدينتنا الخضراء والبيضاء عالياً، في القاعة كما على الرمال.',
   } as Bilingual,
   values: [
     { fr: 'Passion', ar: 'الشغف' },
@@ -96,8 +96,8 @@ export const presentation = {
 export const stats = {
   members: TODO as number | typeof TODO,
   teams: TODO as number | typeof TODO,
-  // 5 catégories : Mini-volley, Minime, Cadet, Junior, Senior (Senior Homme et Senior Femme comptent pour une)
-  categories: 5 as number | typeof TODO,
+  // 4 catégories : Minimes, Cadets, Juniors, Seniors (Hommes et Dames comptent pour une)
+  categories: 4 as number | typeof TODO,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -151,7 +151,7 @@ export const documents = {
 //    maxAge = âge maximum inclus ; minAge = âge minimum inclus.
 //    sex = null → mixte ; sinon catégorie réservée à ce sexe.
 // ─────────────────────────────────────────────────────────────────────────────
-export type CategoryCode = 'mini' | 'minime' | 'cadet' | 'junior' | 'senior_m' | 'senior_f';
+export type CategoryCode = 'minime' | 'cadet' | 'junior' | 'senior_m' | 'senior_f';
 
 export interface Category {
   code: CategoryCode;
@@ -164,33 +164,32 @@ export interface Category {
 }
 
 export const categories: Category[] = [
-  { code: 'mini', label: { fr: 'Mini-volley', ar: 'الكرة الطائرة المصغرة' }, maxAge: 11, sex: null },
+  // Âges selon les catégories de la FRMVB (âge atteint à la date de référence de la saison)
   {
     code: 'minime',
-    label: { fr: 'Minime', ar: 'الصغار' },
-    labelBySex: { M: { fr: 'Minime Garçon', ar: 'الصغار ذكور' }, F: { fr: 'Minime Fille', ar: 'الصغيرات إناث' } },
-    minAge: 12,
-    maxAge: 14,
+    label: { fr: 'Minimes', ar: 'الصغار / الصغيرات' },
+    labelBySex: { M: { fr: 'Minime Garçon', ar: 'الصغار' }, F: { fr: 'Minime Fille', ar: 'الصغيرات' } },
+    maxAge: 14, // moins de 15 ans (U15)
     sex: null,
   },
   {
     code: 'cadet',
-    label: { fr: 'Cadet(te)', ar: 'الفتيان / الفتيات' },
+    label: { fr: 'Cadets / Cadettes', ar: 'الفتيان / الفتيات' },
     labelBySex: { M: { fr: 'Cadet', ar: 'الفتيان' }, F: { fr: 'Cadette', ar: 'الفتيات' } },
     minAge: 15,
-    maxAge: 16,
+    maxAge: 17, // moins de 18 ans (U18)
     sex: null,
   },
   {
     code: 'junior',
-    label: { fr: 'Junior', ar: 'الشبان' },
-    labelBySex: { M: { fr: 'Junior Garçon', ar: 'الشبان ذكور' }, F: { fr: 'Junior Fille', ar: 'الشابات إناث' } },
-    minAge: 17,
-    maxAge: 18,
+    label: { fr: 'Juniors', ar: 'الشبان / الشابات' },
+    labelBySex: { M: { fr: 'Junior Homme', ar: 'الشبان' }, F: { fr: 'Junior Dame', ar: 'الشابات' } },
+    minAge: 18,
+    maxAge: 20, // moins de 21 ans (U21)
     sex: null,
   },
-  { code: 'senior_m', label: { fr: 'Senior Homme', ar: 'الكبار رجال' }, minAge: 19, sex: 'M' },
-  { code: 'senior_f', label: { fr: 'Senior Femme', ar: 'الكبار سيدات' }, minAge: 19, sex: 'F' },
+  { code: 'senior_m', label: { fr: 'Senior Homme', ar: 'الكبار' }, minAge: 21, sex: 'M' },
+  { code: 'senior_f', label: { fr: 'Senior Dame', ar: 'الكبيرات' }, minAge: 21, sex: 'F' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -203,7 +202,7 @@ export const homeCats: { key: string; label: Bilingual; tagline: Bilingual; imag
   { key: 'minime-garcon', label: { fr: 'Minime Garçon', ar: 'الصغار' }, tagline: { fr: 'Les bases du jeu et le goût de l\'effort', ar: 'أساسيات اللعب وحب المجهود' }, image: 'galerie-4', tone: 'black' },
   { key: 'cadette', label: { fr: 'Cadette', ar: 'الفتيات' }, tagline: { fr: 'Technique, caractère et compétition', ar: 'تقنية وشخصية ومنافسة' }, image: 'galerie-3', tone: 'white' },
   { key: 'cadet', label: { fr: 'Cadet', ar: 'الفتيان' }, tagline: { fr: 'Puissance, précision, esprit d\'équipe', ar: 'قوة ودقة وروح الفريق' }, image: 'galerie-4', tone: 'black' },
-  { key: 'senior-homme', label: { fr: 'Senior Homme', ar: 'الكبار رجال' }, tagline: { fr: 'L\'équipe fanion du club', ar: 'الفريق الأول للنادي' }, image: 'galerie-1', tone: 'black' },
+  { key: 'senior-homme', label: { fr: 'Senior Homme', ar: 'الكبار' }, tagline: { fr: 'L\'équipe fanion du club', ar: 'الفريق الأول للنادي' }, image: 'galerie-1', tone: 'black' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

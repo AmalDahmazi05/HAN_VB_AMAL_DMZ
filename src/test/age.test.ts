@@ -22,15 +22,13 @@ describe('âge', () => {
 
 describe('catégorie proposée (catégories fonctionnelles)', () => {
   it.each([
-    [8, 'M', 'mini'],
-    [11, 'F', 'mini'],
-    [12, 'F', 'minime'],
-    [14, 'M', 'minime'],
+    [8, 'M', 'minime'],
+    [14, 'F', 'minime'],
     [15, 'F', 'cadet'],
-    [16, 'M', 'cadet'],
-    [17, 'M', 'junior'],
-    [18, 'F', 'junior'],
-    [19, 'M', 'senior_m'],
+    [17, 'M', 'cadet'],
+    [18, 'M', 'junior'],
+    [20, 'F', 'junior'],
+    [21, 'M', 'senior_m'],
     [30, 'F', 'senior_f'],
   ] as const)('%i ans, sexe %s → %s', (age, sex, code) => {
     expect(suggestCategory(born(age), sex)?.code).toBe(code);
@@ -44,6 +42,6 @@ describe('catégorie proposée (catégories fonctionnelles)', () => {
   });
   it("la vitrine de l'accueil est indépendante des règles d'inscription", () => {
     expect(homeCats.length).toBeGreaterThan(0);
-    expect(categories.map((c) => c.code)).toEqual(['mini', 'minime', 'cadet', 'junior', 'senior_m', 'senior_f']);
+    expect(categories.map((c) => c.code)).toEqual(['minime', 'cadet', 'junior', 'senior_m', 'senior_f']);
   });
 });

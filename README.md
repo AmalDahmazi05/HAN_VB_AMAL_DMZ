@@ -63,7 +63,7 @@ Toute valeur égale à `'À MODIFIER'` est **automatiquement masquée** à l'éc
 | Chiffres du hero (membres, équipes…) | `stats` |
 | Annonces de secours (affichées tant qu'aucune annonce n'est publiée) | `fallbackAnnouncements` (2 entrées marquées `// À MODIFIER`) |
 | Saison en cours, date de référence pour l'âge, inscriptions ouvertes | `season` |
-| Règles d'âge des catégories d'inscription | `categories` (Mini ≤ 11, Minime ≤ 14, Cadet(te) ≤ 16, Junior ≤ 18, Seniors 19+) |
+| Règles d'âge des catégories d'inscription | `categories` (Minimes U15 ≤ 14, Cadets / Cadettes U18 15–17, Juniors U21 18–20, Seniors Hommes / Dames 21+) |
 | Catégories présentées sur l'accueil (vitrine, indépendante des règles) | `homeCats` |
 | Lieux d'entraînement | `locations` |
 | Tailles proposées à la commande de tenues (et activation) | `kitOrdering` |

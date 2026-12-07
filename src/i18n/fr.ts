@@ -6,7 +6,7 @@
 export const fr = {
   meta: {
     title: 'HANVB – Hilal Athlétique Nador Volley-ball',
-    description: 'Club de volley-ball de Nador créé en 2022 : mini-volley, minimes, cadets, juniors et seniors, filles et garçons. Inscriptions en ligne.',
+    description: 'Club de volley-ball de Nador créé en 2022 : minimes, cadets, juniors et seniors, filles et garçons. Inscriptions en ligne.',
   },
   common: {
     loading: 'Chargement…',
@@ -84,7 +84,7 @@ export const fr = {
     hero: {
       eyebrow: 'Nador · Maroc · Depuis 2022',
       title: 'HANVB – Le volley-ball, notre passion',
-      subtitle: 'Filles et garçons, du mini-volley aux seniors : rejoignez un club jeune, dynamique et ambitieux.',
+      subtitle: 'Filles et garçons, des minimes aux seniors : rejoignez un club jeune, dynamique et ambitieux.',
       join: 'Rejoindre le club',
       member: 'Espace membre',
       scroll: 'Défiler',
