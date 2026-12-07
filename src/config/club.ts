@@ -84,6 +84,9 @@ export const presentation = {
   /** Palmarès : ajoutez une ligne par titre. Laisser vide = section masquée. */
   honours: [
     { year: '2026', title: { fr: "Championnes de la Ligue de l'Oriental (Cadettes)", ar: 'بطلات عصبة الشرق (الفتيات)' } },
+    { year: '2026', title: { fr: "Championnes de la Ligue de l'Oriental (Minimes Filles)", ar: 'بطلات عصبة الشرق (الصغيرات)' } },
+    { year: '2026', title: { fr: "Vice-champions de la Ligue de l'Oriental (Cadets)", ar: 'وصيف بطل عصبة الشرق (الفتيان)' } },
+    { year: '2026', title: { fr: "Vice-champions de la Ligue de l'Oriental (Minimes Garçons)", ar: 'وصيف بطل عصبة الشرق (الصغار)' } },
   ] as { year: string; title: Bilingual }[],
 };
 
