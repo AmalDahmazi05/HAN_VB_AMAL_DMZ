@@ -49,6 +49,7 @@ export default function KitOrders() {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [external, setExternal] = useState<boolean | null>(null);
   const [kit, setKit] = useState(initialKit);
   const [size, setSize] = useState('');
   const [quantity, setQuantity] = useState(1);
@@ -93,6 +94,7 @@ export default function KitOrders() {
     email: email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) ? t('validation.email') : undefined,
     kit: !kit ? t('validation.required') : undefined,
     size: !size ? t('validation.required') : undefined,
+    external: memberId === OTHER && external === null ? t('validation.required') : undefined,
   };
   const show = (k: keyof typeof errs) => (showErrors ? errs[k] : undefined);
 
@@ -110,6 +112,7 @@ export default function KitOrders() {
       buyer_name: name.trim(),
       buyer_phone: tel,
       buyer_email: email.trim() || null,
+      buyer_external: memberId === OTHER ? external : false,
       kit,
       size,
       quantity,
@@ -194,6 +197,30 @@ export default function KitOrders() {
                   <option value={OTHER}>{t('kitOrders.otherPerson')}</option>
                 </NativeSelect>
               </Field>
+            )}
+            {memberId === OTHER && (
+              <fieldset className="md:col-span-2">
+                <legend className="mb-2 text-sm font-semibold">{t('kitOrders.buyerType')} <span className="text-destructive">*</span></legend>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {([[false, 'member'], [true, 'external']] as const).map(([v, k]) => (
+                    <label
+                      key={k}
+                      className={cn(
+                        'flex cursor-pointer items-center gap-3 rounded-3xl border-2 p-4 font-semibold transition focus-within:ring-2 focus-within:ring-ring',
+                        external === v ? 'border-accent bg-accent/10' : 'border-border hover:border-accent/50',
+                        show('external') && 'border-destructive',
+                      )}
+                    >
+                      <input type="radio" name="buyer_external" checked={external === v} onChange={() => setExternal(v)} className="sr-only" />
+                      <span aria-hidden className={cn('grid h-5 w-5 shrink-0 place-items-center rounded-full border-2', external === v ? 'border-accent' : 'border-muted-foreground/40')}>
+                        {external === v && <span className="h-2.5 w-2.5 rounded-full bg-accent" />}
+                      </span>
+                      {t(`kitOrders.buyerTypes.${k}`)}
+                    </label>
+                  ))}
+                </div>
+                {show('external') && <p className="mt-1 text-sm text-destructive" role="alert">{show('external')}</p>}
+              </fieldset>
             )}
             <Field label={t('kitOrders.name')} htmlFor="k-name" required error={show('name')}>
               <Input autoComplete="name" value={name} maxLength={120} onChange={(e) => setName(e.target.value)} />

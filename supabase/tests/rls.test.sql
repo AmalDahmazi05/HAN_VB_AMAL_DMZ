@@ -189,7 +189,7 @@ select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000b
 set role authenticated;
 insert into public.kit_orders (member_id, kit, size, status) select id, 'men', 'M', 'delivered' from public.members where first_name = 'Kit';
 select pg_temp.ok((select status from public.kit_orders) = 'pending', 'tenue : un membre inscrit peut commander (statut forcé « en attente »)');
-insert into public.kit_orders (kit, size, buyer_name, buyer_phone) values ('women', 'S', 'Sans dossier', '0612345678');
+insert into public.kit_orders (kit, size, buyer_name, buyer_phone, buyer_external) values ('women', 'S', 'Sans dossier', '0612345678', false);
 select pg_temp.ok((select count(*) from public.kit_orders) = 2, 'tenue : un compte sans dossier peut commander avec nom + téléphone');
 select pg_temp.fails($$update public.kit_orders set status = 'confirmed'$$, 'tenue : le membre ne peut pas confirmer lui-même');
 select pg_temp.fails($$update public.kit_orders set size = 'XL'$$, 'tenue : le membre ne peut pas modifier la commande');
@@ -206,13 +206,16 @@ reset role;
 -- Visiteur sans compte
 select set_config('request.jwt.claim.sub', '', false);
 set role anon;
-insert into public.kit_orders (kit, size, buyer_name, buyer_phone, status) values ('men', 'L', 'Visiteur', '0661000000', 'delivered');
+select pg_temp.fails($$insert into public.kit_orders (kit, size, buyer_name, buyer_phone) values ('men', 'L', 'Sans précision', '0661000000')$$, 'tenue : sans dossier, l''acheteur doit préciser s''il est externe au club');
+insert into public.kit_orders (kit, size, buyer_name, buyer_phone, buyer_external, status) values ('men', 'L', 'Visiteur', '0661000000', true, 'delivered');
 select pg_temp.fails($$select 1/(count(*))::int from public.kit_orders$$, 'tenue : un visiteur ne peut relire aucune commande');
 select pg_temp.fails($$insert into public.kit_orders (kit, size) values ('men', 'L')$$, 'tenue : nom et téléphone obligatoires sans dossier');
 select pg_temp.fails(format('insert into public.kit_orders (member_id, kit, size) values (%L, %L, %L)', current_setting('test.kit_member'), 'men', 'M'),
   'tenue : un visiteur ne peut pas commander au nom d''un dossier');
 reset role;
 select pg_temp.ok((select status from public.kit_orders where buyer_name = 'Visiteur') = 'pending', 'tenue : visiteur — statut forcé « en attente »');
+select pg_temp.ok((select buyer_external from public.kit_orders where buyer_name = 'Visiteur'), 'tenue : acheteur externe enregistré');
+select pg_temp.ok((select bool_and(buyer_external = false) from public.kit_orders where member_id is not null), 'tenue : commande rattachée à un joueur = membre du club');
 
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-00000000000a', false);
 set role authenticated;

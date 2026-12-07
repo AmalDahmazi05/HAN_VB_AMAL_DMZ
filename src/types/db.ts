@@ -117,6 +117,8 @@ export interface KitOrder {
   buyer_name: string | null;
   buyer_phone: string | null;
   buyer_email: string | null;
+  /** Acheteur externe au club (null si la commande est rattachée à un joueur). */
+  buyer_external: boolean | null;
   kit: string;
   size: string;
   quantity: number;

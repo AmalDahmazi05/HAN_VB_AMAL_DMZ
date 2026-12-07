@@ -25,6 +25,7 @@ export default function AdminKits() {
   const qc = useQueryClient();
   const [status, setStatus] = useState<string>('');
   const [kit, setKit] = useState('');
+  const [buyer, setBuyer] = useState('');
 
   const { data, isLoading } = useQuery({
     queryKey: ['admin-kit-orders'],
@@ -39,7 +40,7 @@ export default function AdminKits() {
     },
   });
 
-  const rows = useMemo(() => (data ?? []).filter((o) => (!status || o.status === status) && (!kit || o.kit === kit)), [data, status, kit]);
+  const rows = useMemo(() => (data ?? []).filter((o) => (!status || o.status === status) && (!kit || o.kit === kit) && (!buyer || (buyer === 'external') === !!o.buyer_external)), [data, status, kit, buyer]);
   const kitLabel = (key: string) => {
     const k = kits.find((x) => x.key === key);
     return k ? pick(k.label) : key;
@@ -68,11 +69,12 @@ export default function AdminKits() {
   const sheet = (): Sheet => ({
     name: t('admin.nav.kits'),
     headers: [
-      t('admin.members.columns.code'), t('kitOrders.buyer'), t('register.category'), t('kitOrders.phone'), t('kitOrders.email'),
+      t('admin.members.columns.code'), t('kitOrders.buyer'), t('kitOrders.buyerFilter'), t('register.category'), t('kitOrders.phone'), t('kitOrders.email'),
       t('kitOrders.model'), t('kitOrders.size'), t('kitOrders.quantity'), t('kitOrders.note'), t('admin.members.columns.status'), t('admin.kits.ordered'),
     ],
     rows: rows.map((o) => [
       o.member?.member_code, o.member ? `${o.member.last_name ?? ''} ${o.member.first_name ?? ''}`.trim() : o.buyer_name,
+      t(`kitOrders.buyerBadge.${o.buyer_external ? 'external' : 'member'}`),
       o.member ? categoryLabel(o.member.category, locale, o.member.sex) : null, o.buyer_phone ?? o.member?.phone, o.buyer_email,
       kitLabel(o.kit), o.size, o.quantity, o.note, t(`kitOrders.status.${o.status}`), new Date(o.created_at),
     ]),
@@ -112,6 +114,11 @@ export default function AdminKits() {
           <option value="">{t('kitOrders.model')} : {t('common.all')}</option>
           {kits.map((k) => <option key={k.key} value={k.key}>{pick(k.label)}</option>)}
         </NativeSelect>
+        <NativeSelect value={buyer} onChange={(e) => setBuyer(e.target.value)} aria-label={t('kitOrders.buyerFilter')} className="w-auto">
+          <option value="">{t('kitOrders.buyerFilter')} : {t('common.all')}</option>
+          <option value="member">{t('kitOrders.buyerBadge.member')}</option>
+          <option value="external">{t('kitOrders.buyerBadge.external')}</option>
+        </NativeSelect>
         <span className="text-sm font-semibold">{t('common.results', { count: rows.length })}</span>
         <div className="ms-auto flex gap-2">
           <Button size="sm" variant="outline" disabled={!rows.length} onClick={() => downloadXLSX([sheet()], `HANVB-tenues-${today()}.xlsx`)}><FileSpreadsheet /> {t('admin.kits.exportXlsx')}</Button>
@@ -145,6 +152,9 @@ export default function AdminKits() {
                     ) : (
                       <span className="font-semibold">{o.buyer_name}</span>
                     )}
+                    <span className={cn('mt-0.5 block w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold', o.buyer_external ? 'bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-100' : 'bg-secondary text-secondary-foreground')}>
+                      {t(`kitOrders.buyerBadge.${o.buyer_external ? 'external' : 'member'}`)}
+                    </span>
                     {o.buyer_phone && <a href={`tel:${o.buyer_phone}`} className="block text-xs text-muted-foreground hover:underline" dir="ltr">{o.buyer_phone}</a>}
                     {o.buyer_email && <a href={`mailto:${o.buyer_email}`} className="block text-xs text-muted-foreground hover:underline" dir="ltr">{o.buyer_email}</a>}
                   </td>
