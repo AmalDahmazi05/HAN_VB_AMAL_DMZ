@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { CheckCircle2, Shirt, XCircle } from 'lucide-react';
 import { useI18n } from '@/i18n';
-import { kitOrdering, kits } from '@/config/club';
+import { kitOrdering, kits, sizeLabel } from '@/config/club';
 import { useAuth } from '@/hooks/useAuth';
 import { useMyMembers } from '@/hooks/useMembers';
 import { supabase } from '@/lib/supabase';
@@ -37,7 +37,7 @@ const OTHER = 'other';
  * et retrouve ses commandes en bas de page. Ni prix, ni numéro au choix.
  */
 export default function KitOrders() {
-  const { t, pick, fmtDate } = useI18n();
+  const { t, pick, fmtDate, locale } = useI18n();
   const { user, profile } = useAuth();
   const qc = useQueryClient();
   const [params] = useSearchParams();
@@ -176,7 +176,7 @@ export default function KitOrders() {
             <Field label={t('kitOrders.size')} htmlFor="k-size" required error={show('size')}>
               <NativeSelect value={size} onChange={(e) => setSize(e.target.value)}>
                 <option value="">—</option>
-                {kitOrdering.sizes.map((s) => <option key={s} value={s}>{s}</option>)}
+                {kitOrdering.sizes.map((s) => <option key={s} value={s}>{sizeLabel(s, locale)}</option>)}
               </NativeSelect>
             </Field>
             <Field label={t('kitOrders.quantity')} htmlFor="k-qty" required>
@@ -258,7 +258,7 @@ export default function KitOrders() {
                     <Shirt className="h-5 w-5 text-accent" aria-hidden />
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold">
-                        {k ? pick(k.label) : o.kit} · {t('kitOrders.size')} {o.size} · ×{o.quantity}
+                        {k ? pick(k.label) : o.kit} · {t('kitOrders.size')} {sizeLabel(o.size, locale)} · ×{o.quantity}
                       </p>
                       <p className="text-xs text-muted-foreground">{o.buyer_name} · {fmtDate(o.created_at)}{o.note ? ` · ${o.note}` : ''}</p>
                     </div>

@@ -229,6 +229,14 @@ export const kitOrdering = {
   maxQuantity: 5,
 };
 
+/** Libellé d'une taille dans la langue affichée (la valeur enregistrée reste « 10 ans », « M »…). */
+export function sizeLabel(size: string, locale: 'fr' | 'ar'): string {
+  const m = /^(\d+) ans$/.exec(size);
+  if (!m || locale === 'fr') return size;
+  const n = Number(m[1]);
+  return `${n} ${n <= 10 ? 'سنوات' : 'سنة'}`;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 11. ANNONCES PAR DÉFAUT — À MODIFIER
 //     Affichées sur l'accueil uniquement tant qu'aucune annonce publique n'existe
