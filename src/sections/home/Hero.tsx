@@ -174,7 +174,7 @@ export function Hero() {
         <VolleyNet className="absolute left-1/2 top-[8%] -z-10 h-[84%] w-[100vw] -translate-x-1/2" />
         <h1 id="hero-title" className="max-w-5xl drop-shadow-[0_4px_18px_rgba(0,0,0,.65)] font-display text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.92]" aria-label={title}>
           {words.map((w, i) => (
-            <span key={i} className="inline-block overflow-hidden pb-[0.06em] align-bottom" aria-hidden>
+            <span key={i} className="word-mask" aria-hidden>
               <motion.span
                 className={i >= words.length - (locale === 'ar' ? 2 : 3) ? 'text-grad inline-block' : 'inline-block'}
                 initial={reduced ? false : { y: '105%' }}

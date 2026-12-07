@@ -76,6 +76,16 @@
   [dir='rtl'] { line-height: 1.75; }
 
   .font-display { font-weight: 800; text-transform: uppercase; letter-spacing: -0.005em; }
+  /* Grands titres arabes : interlignage suffisant pour les points et les hampes (ي، ج، ل…) */
+  [dir='rtl'] .font-display, [dir='rtl'] .section-title { line-height: 1.35; }
+  /* Titre principal arabe : un peu plus petit (lettres plus larges) pour tenir sur 2 lignes */
+  [dir='rtl'] #hero-title { font-size: clamp(2.1rem, 5.6vw, 5rem); line-height: 1.3; }
+
+  /* Masque de révélation mot à mot : marge interne pour ne jamais couper
+     les accents (É, Â…) ni les points arabes sous la ligne, compensée par une
+     marge négative pour garder la mise en page. */
+  .word-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.2em 0.05em 0.15em; margin: -0.2em -0.05em -0.15em; }
+  [dir='rtl'] .word-mask { padding-top: 0.35em; padding-bottom: 0.5em; margin-top: -0.35em; margin-bottom: -0.5em; }
 
   /* Focus visible, net et cohérent (accessibilité clavier) */
   :focus-visible { outline: 3px solid hsl(var(--ring)); outline-offset: 3px; border-radius: 0.5rem; }

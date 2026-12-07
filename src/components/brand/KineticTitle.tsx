@@ -10,7 +10,7 @@ export function KineticTitle({ text, as: Tag = 'h2', className, delay = 0, highl
   return (
     <Tag className={cn('section-title', className)} aria-label={text}>
       {words.map((w, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom" aria-hidden>
+        <span key={i} className="word-mask" aria-hidden>
           <motion.span
             className={cn('inline-block', highlight?.includes(i) && 'text-accent')}
             initial={reduced ? false : { y: '110%', rotate: 4 }}
