@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
+import { normalizeMoroccanPhone } from '@/lib/utils';
 import { useI18n } from '@/i18n';
 import { club, contact, credits, isSet, social } from '@/config/club';
 import { LogoImage } from '@/components/brand/ResponsiveImage';
@@ -52,10 +53,10 @@ export function Footer() {
             </div>
             <ul className="mt-5 space-y-2 text-sm text-white/75">
               {isSet(contact.email) && (
-                <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-hn-vivid" /><a className="link-underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+                <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-hn-vivid" /><a className="link-underline" dir="ltr" href={`mailto:${contact.email}`}>{contact.email}</a></li>
               )}
               {isSet(contact.phone) && (
-                <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-hn-vivid" /><a className="link-underline" dir="ltr" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+                <li className="flex items-center gap-2"><Phone className="h-4 w-4 text-hn-vivid" /><a className="link-underline" dir="ltr" href={`tel:${normalizeMoroccanPhone(contact.phone)}`}>{contact.phone}</a></li>
               )}
               <li className="flex items-center gap-2"><MapPin className="h-4 w-4 text-hn-vivid" />{isSet(contact.address.fr) ? pick(contact.address) : pick(club.city)}</li>
             </ul>

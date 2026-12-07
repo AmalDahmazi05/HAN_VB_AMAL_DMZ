@@ -63,10 +63,10 @@ export function Contact() {
           <Reveal>
             <ul className="space-y-4">
               {isSet(contact.email) && (
-                <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><Mail className="h-5 w-5 text-primary dark:text-accent" /></span><a className="link-underline font-semibold" href={`mailto:${contact.email}`}>{contact.email}</a></li>
+                <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><Mail className="h-5 w-5 text-primary dark:text-accent" /></span><a className="link-underline font-semibold" dir="ltr" href={`mailto:${contact.email}`}>{contact.email}</a></li>
               )}
               {isSet(contact.phone) && (
-                <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><Phone className="h-5 w-5 text-primary dark:text-accent" /></span><a className="link-underline font-semibold" dir="ltr" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+                <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><Phone className="h-5 w-5 text-primary dark:text-accent" /></span><a className="link-underline font-semibold" dir="ltr" href={`tel:${normalizeMoroccanPhone(contact.phone)}`}>{contact.phone}</a></li>
               )}
               <li className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-secondary"><MapPin className="h-5 w-5 text-primary dark:text-accent" /></span><span className="font-semibold">{isSet(contact.address.fr) ? pick(contact.address) : pick(club.city)}</span></li>
             </ul>
