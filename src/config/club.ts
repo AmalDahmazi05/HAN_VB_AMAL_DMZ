@@ -194,28 +194,17 @@ export const categories: Category[] = [
   { code: 'senior_f', label: { fr: 'Senior Dame', ar: 'الكبيرات' }, minAge: 21, sex: 'F' },
 ];
 
-/** Tranche d'âge lisible d'une catégorie, calculée depuis ses règles (ex. « 15 – 17 ans »). */
-export function ageRangeLabel(code: CategoryCode, locale: 'fr' | 'ar'): string {
-  const c = categories.find((x) => x.code === code);
-  if (!c) return '';
-  const { minAge: lo, maxAge: hi } = c;
-  if (lo != null && hi != null) return locale === 'fr' ? `${lo} – ${hi} ans` : `من ${lo} إلى ${hi} سنة`;
-  if (hi != null) return locale === 'fr' ? `Moins de ${hi + 1} ans` : `أقل من ${hi + 1} سنة`;
-  if (lo != null) return locale === 'fr' ? `${lo} ans et plus` : `${lo} سنة فما فوق`;
-  return '';
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 // 8. CATÉGORIES AFFICHÉES SUR L'ACCUEIL (vitrine uniquement)
 //    Liste INDÉPENDANTE des catégories fonctionnelles : la modifier n'a aucun
 //    effet sur l'inscription, le planning ou l'admin.
 // ─────────────────────────────────────────────────────────────────────────────
-export const homeCats: { key: string; category: CategoryCode; label: Bilingual; tagline: Bilingual; image: string; tone: 'white' | 'black' }[] = [
-  { key: 'minime-fille', category: 'minime', label: { fr: 'Minime Fille', ar: 'الصغيرات' }, tagline: { fr: 'Apprendre, jouer, grandir ensemble', ar: 'نتعلم ونلعب ونكبر معاً' }, image: 'galerie-3', tone: 'white' },
-  { key: 'minime-garcon', category: 'minime', label: { fr: 'Minime Garçon', ar: 'الصغار' }, tagline: { fr: 'Les bases du jeu et le goût de l\'effort', ar: 'أساسيات اللعب وحب المجهود' }, image: 'galerie-4', tone: 'black' },
-  { key: 'cadette', category: 'cadet', label: { fr: 'Cadette', ar: 'الفتيات' }, tagline: { fr: 'Technique, caractère et compétition', ar: 'تقنية وشخصية ومنافسة' }, image: 'galerie-3', tone: 'white' },
-  { key: 'cadet', category: 'cadet', label: { fr: 'Cadet', ar: 'الفتيان' }, tagline: { fr: 'Puissance, précision, esprit d\'équipe', ar: 'قوة ودقة وروح الفريق' }, image: 'galerie-4', tone: 'black' },
-  { key: 'senior-homme', category: 'senior_m', label: { fr: 'Senior Homme', ar: 'الكبار' }, tagline: { fr: 'L\'équipe fanion du club', ar: 'الفريق الأول للنادي' }, image: 'galerie-1', tone: 'black' },
+export const homeCats: { key: string; years: Bilingual; label: Bilingual; tagline: Bilingual; image: string; tone: 'white' | 'black' }[] = [
+  { key: 'minime-fille', years: { fr: 'Nées en 2012 / 2013 / 2014', ar: 'مواليد 2012 / 2013 / 2014' }, label: { fr: 'Minime Fille', ar: 'الصغيرات' }, tagline: { fr: 'Apprendre, jouer, grandir ensemble', ar: 'نتعلم ونلعب ونكبر معاً' }, image: 'galerie-3', tone: 'white' },
+  { key: 'minime-garcon', years: { fr: 'Nés en 2012 / 2013 / 2014', ar: 'مواليد 2012 / 2013 / 2014' }, label: { fr: 'Minime Garçon', ar: 'الصغار' }, tagline: { fr: 'Les bases du jeu et le goût de l\'effort', ar: 'أساسيات اللعب وحب المجهود' }, image: 'galerie-4', tone: 'black' },
+  { key: 'cadette', years: { fr: 'Nées en 2010 / 2011', ar: 'مواليد 2010 / 2011' }, label: { fr: 'Cadette', ar: 'الفتيات' }, tagline: { fr: 'Technique, caractère et compétition', ar: 'تقنية وشخصية ومنافسة' }, image: 'galerie-3', tone: 'white' },
+  { key: 'cadet', years: { fr: 'Nés en 2010 / 2011', ar: 'مواليد 2010 / 2011' }, label: { fr: 'Cadet', ar: 'الفتيان' }, tagline: { fr: 'Puissance, précision, esprit d\'équipe', ar: 'قوة ودقة وروح الفريق' }, image: 'galerie-4', tone: 'black' },
+  { key: 'senior-homme', years: { fr: 'Nés en 2009 et avant', ar: 'مواليد 2009 فما تحت' }, label: { fr: 'Senior Homme', ar: 'الكبار' }, tagline: { fr: 'L\'équipe fanion du club', ar: 'الفريق الأول للنادي' }, image: 'galerie-1', tone: 'black' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
