@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useI18n } from '@/i18n';
-import { homeCats } from '@/config/club';
+import { ageRangeLabel, homeCats } from '@/config/club';
 import { SectionHeading } from '@/components/brand/SectionHeading';
 import { RevealLi } from '@/components/brand/Reveal';
 import { ResponsiveImage } from '@/components/brand/ResponsiveImage';
@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 
 /** Vitrine des catégories (liste « homeCats » de la config, indépendante de l'inscription). */
 export function Categories() {
-  const { t, pick } = useI18n();
+  const { t, pick, locale } = useI18n();
   return (
     <section id="categories" aria-label={t('home.categories.title')} className="section overflow-hidden">
       <div className="container">
@@ -39,6 +39,9 @@ export function Categories() {
                   </span>
                   <div className="relative">
                     <span className={cn('mb-3 block h-1.5 w-12 rounded-full', c.tone === 'white' ? 'bg-hn-deep' : 'bg-hn-vivid')} aria-hidden />
+                    <span className={cn('mb-3 inline-block rounded-full px-3 py-1 text-xs font-bold tracking-wide', c.tone === 'white' ? 'bg-hn-deep/10 text-hn-deep' : 'bg-white/15 text-white backdrop-blur-sm')}>
+                      {ageRangeLabel(c.category, locale)}
+                    </span>
                     <h3 className="font-display text-5xl leading-[0.9]">{pick(c.label)}</h3>
                     <p className={cn('mt-3 text-sm font-medium', c.tone === 'white' ? 'text-hn-ink/75' : 'text-white/80')}>{pick(c.tagline)}</p>
                     <span className={cn('mt-5 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold transition group-hover:gap-3', c.tone === 'white' ? 'bg-hn-deep text-white' : 'bg-hn-vivid text-hn-ink')}>
