@@ -166,12 +166,12 @@ export interface Category {
 }
 
 export const categories: Category[] = [
-  // Âges selon les catégories de la FRMVB (âge atteint à la date de référence de la saison)
+  // Âge atteint au 31/12 de la saison (ageReferenceDate) : âge = 2026 − année de naissance
   {
     code: 'minime',
     label: { fr: 'Minimes', ar: 'الصغار / الصغيرات' },
     labelBySex: { M: { fr: 'Minime Garçon', ar: 'الصغار' }, F: { fr: 'Minime Fille', ar: 'الصغيرات' } },
-    maxAge: 14, // moins de 15 ans (U15)
+    maxAge: 14, // nés en 2012 ou après (saison 2026-2027)
     sex: null,
   },
   {
@@ -179,19 +179,19 @@ export const categories: Category[] = [
     label: { fr: 'Cadets / Cadettes', ar: 'الفتيان / الفتيات' },
     labelBySex: { M: { fr: 'Cadet', ar: 'الفتيان' }, F: { fr: 'Cadette', ar: 'الفتيات' } },
     minAge: 15,
-    maxAge: 17, // moins de 18 ans (U18)
+    maxAge: 16, // nés en 2010 / 2011 (saison 2026-2027)
     sex: null,
   },
   {
     code: 'junior',
     label: { fr: 'Juniors', ar: 'الشبان / الشابات' },
     labelBySex: { M: { fr: 'Junior Homme', ar: 'الشبان' }, F: { fr: 'Junior Dame', ar: 'الشابات' } },
-    minAge: 18,
-    maxAge: 20, // moins de 21 ans (U21)
+    minAge: 17,
+    maxAge: 18, // nés en 2008 / 2009 (saison 2026-2027)
     sex: null,
   },
-  { code: 'senior_m', label: { fr: 'Senior Homme', ar: 'الكبار' }, minAge: 21, sex: 'M' },
-  { code: 'senior_f', label: { fr: 'Senior Dame', ar: 'الكبيرات' }, minAge: 21, sex: 'F' },
+  { code: 'senior_m', label: { fr: 'Senior Homme', ar: 'الكبار' }, minAge: 19, sex: 'M' }, // nés en 2007 ou avant
+  { code: 'senior_f', label: { fr: 'Senior Dame', ar: 'الكبيرات' }, minAge: 19, sex: 'F' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

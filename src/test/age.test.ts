@@ -25,13 +25,19 @@ describe('catégorie proposée (catégories fonctionnelles)', () => {
     [8, 'M', 'minime'],
     [14, 'F', 'minime'],
     [15, 'F', 'cadet'],
-    [17, 'M', 'cadet'],
-    [18, 'M', 'junior'],
-    [20, 'F', 'junior'],
-    [21, 'M', 'senior_m'],
+    [16, 'M', 'cadet'],
+    [17, 'M', 'junior'],
+    [18, 'F', 'junior'],
+    [19, 'M', 'senior_m'],
     [30, 'F', 'senior_f'],
   ] as const)('%i ans, sexe %s → %s', (age, sex, code) => {
     expect(suggestCategory(born(age), sex)?.code).toBe(code);
+  });
+  it.each([
+    ['2014-03-01', 'minime'], ['2012-12-31', 'minime'], ['2011-01-01', 'cadet'], ['2010-06-15', 'cadet'],
+    ['2009-01-01', 'junior'], ['2008-12-31', 'junior'], ['2007-12-31', 'senior_m'], ['1995-05-05', 'senior_m'],
+  ] as const)('né le %s → %s (saison 2026-2027)', (birth, code) => {
+    expect(suggestCategory(birth, 'M')?.code).toBe(code);
   });
   it("renvoie null pour une date invalide", () => {
     expect(suggestCategory('pas-une-date', 'M')).toBeNull();
