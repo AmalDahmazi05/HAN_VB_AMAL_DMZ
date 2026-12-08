@@ -204,7 +204,7 @@ export const homeCats: { key: string; years: Bilingual; label: Bilingual; taglin
   { key: 'minime-garcon', years: { fr: 'Nés en 2012 / 2013 / 2014', ar: 'مواليد 2012 / 2013 / 2014' }, label: { fr: 'Minime Garçon', ar: 'الصغار' }, tagline: { fr: 'Les bases du jeu et le goût de l\'effort', ar: 'أساسيات اللعب وحب المجهود' }, image: 'galerie-4', tone: 'black' },
   { key: 'cadette', years: { fr: 'Nées en 2010 / 2011', ar: 'مواليد 2010 / 2011' }, label: { fr: 'Cadette', ar: 'الفتيات' }, tagline: { fr: 'Technique, caractère et compétition', ar: 'تقنية وشخصية ومنافسة' }, image: 'galerie-3', tone: 'white' },
   { key: 'cadet', years: { fr: 'Nés en 2010 / 2011', ar: 'مواليد 2010 / 2011' }, label: { fr: 'Cadet', ar: 'الفتيان' }, tagline: { fr: 'Puissance, précision, esprit d\'équipe', ar: 'قوة ودقة وروح الفريق' }, image: 'galerie-4', tone: 'black' },
-  { key: 'senior-homme', years: { fr: 'Nés en 2009 et avant', ar: 'مواليد 2009 فما تحت' }, label: { fr: 'Senior Homme', ar: 'الكبار' }, tagline: { fr: 'L\'équipe fanion du club', ar: 'الفريق الأول للنادي' }, image: 'galerie-1', tone: 'black' },
+  { key: 'senior-homme', years: { fr: 'Nés en 2007 / 2008 / 2009 et avant', ar: 'مواليد 2007 / 2008 / 2009 فما تحت' }, label: { fr: 'Senior Homme', ar: 'الكبار' }, tagline: { fr: 'L\'équipe fanion du club', ar: 'الفريق الأول للنادي' }, image: 'galerie-1', tone: 'black' },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
