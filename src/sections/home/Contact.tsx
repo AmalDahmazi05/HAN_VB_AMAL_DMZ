@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { emailField, nameField } from '@/lib/validation';
 import { toast } from 'sonner';
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { useI18n, type TKey } from '@/i18n';
@@ -18,8 +19,8 @@ import { WhatsAppIcon } from '@/components/brand/SocialIcons';
 import { Crescent } from '@/components/brand/Crescent';
 
 const schema = z.object({
-  name: z.string().trim().min(2, 'validation.min').max(120, 'validation.max'),
-  email: z.string().trim().email('validation.email').max(160, 'validation.max'),
+  name: nameField(120),
+  email: emailField,
   phone: z.string().trim().max(30).refine((v) => !v || isValidMoroccanPhone(v), 'validation.phone'),
   subject: z.string().trim().max(160, 'validation.max'),
   message: z.string().trim().min(5, 'validation.min').max(4000, 'validation.max'),

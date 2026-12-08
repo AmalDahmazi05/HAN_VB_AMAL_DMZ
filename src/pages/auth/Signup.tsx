@@ -1,9 +1,8 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
-import { MailCheck } from 'lucide-react';
 import { useI18n, type TKey } from '@/i18n';
 import { supabase, SITE_URL } from '@/lib/supabase';
 import { errorKey } from '@/lib/errors';
@@ -13,11 +12,13 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { AuthLayout } from './AuthLayout';
 import { PasswordInput, passwordOk } from './PasswordInput';
+import { VerifyCode } from './VerifyCode';
+import { emailField, fullNameField } from '@/lib/validation';
 
 const schema = z
   .object({
-    fullName: z.string().trim().min(2, 'validation.min').max(120, 'validation.max'),
-    email: z.string().trim().email('validation.email'),
+    fullName: fullNameField,
+    email: emailField,
     password: z.string().refine(passwordOk, 'validation.password'),
     confirm: z.string(),
   })
@@ -26,36 +27,39 @@ const schema = z
 export default function Signup() {
   const { t, locale } = useI18n();
   const { user } = useAuth();
-  const [done, setDone] = useState(false);
+  const nav = useNavigate();
+  const loc = useLocation();
+  const from = (loc.state as { from?: string } | null)?.from || '/espace';
+  /** Adresse en attente de vérification (écran « saisissez le code »). */
+  const [pending, setPending] = useState<string | null>(null);
   const [formError, setFormError] = useState<TKey | null>(null);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
   const e = (k?: string) => (k ? t(k as TKey) : undefined);
 
-  if (user) return <Navigate to="/espace" replace />;
+  if (user) return <Navigate to={from} replace />;
 
   return (
-    <AuthLayout title={t('auth.signupTitle')} subtitle={t('auth.signupSubtitle')}>
-      {done ? (
-        <div role="status" className="text-center">
-          <MailCheck className="mx-auto h-14 w-14 text-accent" />
-          <p className="mt-4 font-medium">{t('auth.verifySent')}</p>
-          <Button asChild variant="outline" className="mt-6"><Link to="/connexion">{t('auth.login')}</Link></Button>
-        </div>
+    <AuthLayout title={pending ? t('auth.verify.title') : t('auth.signupTitle')} subtitle={pending ? undefined : t('auth.signupSubtitle')}>
+      {pending ? (
+        <VerifyCode email={pending} onVerified={() => nav(from, { replace: true })} />
       ) : (
         <form
           noValidate
           className="space-y-5"
           onSubmit={handleSubmit(async (v) => {
             setFormError(null);
+            const email = v.email.trim().toLowerCase();
             const { data, error } = await supabase.auth.signUp({
-              email: v.email,
+              email,
               password: v.password,
               // Langue mémorisée → e-mails envoyés dans la bonne langue
-              options: { data: { full_name: v.fullName, locale }, emailRedirectTo: `${SITE_URL}/espace` },
+              options: { data: { full_name: v.fullName.trim().replace(/\s+/g, ' '), locale }, emailRedirectTo: `${SITE_URL}/espace` },
             });
             if (error) setFormError(errorKey(error));
-            // Sans vérification d'e-mail (réglage Supabase), la session est ouverte tout de suite → redirection vers l'espace
-            else if (!data.session) setDone(true);
+            // Adresse déjà utilisée par un compte vérifié : Supabase renvoie un utilisateur sans identité
+            else if (data.user && data.user.identities?.length === 0) setFormError('auth.errors.exists');
+            // Vérification d'e-mail active : un code vient d'être envoyé → écran de saisie du code
+            else if (!data.session) setPending(email);
           })}
         >
           <Field label={t('auth.fullName')} htmlFor="fullName" required error={e(errors.fullName?.message)}>
@@ -73,7 +77,7 @@ export default function Signup() {
           {formError && <p role="alert" className="rounded-2xl bg-destructive/10 p-3 text-sm font-medium text-destructive">{t(formError)}</p>}
           <Button type="submit" size="lg" className="w-full" loading={isSubmitting}>{t('auth.signup')}</Button>
           <p className="text-center text-sm">
-            {t('auth.hasAccount')} <Link to="/connexion" className="font-semibold text-primary hover:underline dark:text-accent">{t('auth.login')}</Link>
+            {t('auth.hasAccount')} <Link to="/connexion" state={loc.state} className="font-semibold text-primary hover:underline dark:text-accent">{t('auth.login')}</Link>
           </p>
         </form>
       )}
